@@ -60,7 +60,7 @@ button:disabled{cursor:default}
 .h4{font-size:11px;letter-spacing:1px;font-weight:900;color:var(--navy-l)}
 
 /* 카드 */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:10px}
 .mc{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .mc.red{border-top-color:var(--red)}
 .mc .hd{padding:11px 13px 8px;display:flex;flex-direction:column;gap:3px}
@@ -85,7 +85,7 @@ ul.pts b{color:var(--ink)}
 .bar .gap{margin-left:4px;font-size:11px;color:var(--sub);font-weight:700}
 
 /* 확정 */
-.locks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.locks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .lk{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--lock);border-radius:10px;padding:8px 11px}
 .lk small{display:block;font-size:11.5px;color:var(--sub);font-weight:800}
 .lk b{font-size:15px;font-weight:900}
@@ -100,7 +100,7 @@ ul.pts b{color:var(--ink)}
 .cta .go{margin-left:auto;flex:none;background:var(--gold);color:#1d2133;font-weight:900;font-size:13px;padding:6px 12px;border-radius:999px}
 
 /* 6가지 */
-.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px}
 .fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;word-break:keep-all}
 .fact b{display:block;font-size:14px;margin-bottom:2px}
 .fact b i{font-style:normal;color:var(--gold-ink);margin-right:4px}
@@ -178,11 +178,12 @@ tr.out td{color:#a3a8bb}
 .score span.hit{background:#3ddc84;color:#0d3b22}
 
 /* 시뮬레이터 */
-.sim{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
-.sd{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:9px;padding:5px 8px;background:var(--soft)}
+.sim{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+@media (max-width:900px){.sim{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sd{display:flex;align-items:center;gap:6px;min-width:0;border:1px solid var(--line);border-radius:9px;padding:5px 8px;background:var(--soft)}
 .sd .sw{width:3px;height:22px;border-radius:2px;flex:none}
-.sd span{font-weight:800;font-size:13px;flex:1;white-space:nowrap}
-.sd select{border:1px solid var(--line);border-radius:7px;padding:3px 4px;background:var(--card);font-weight:800;font-size:13px}
+.sd span{font-weight:800;font-size:13px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sd select{flex:none;width:94px;max-width:100%;border:1px solid var(--line);border-radius:7px;padding:3px 2px;background:var(--card);font-weight:800;font-size:13px}
 .simbt{display:flex;gap:6px;margin:8px 0 2px;flex-wrap:wrap}
 .simres{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin-top:8px}
 .simres>div{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
@@ -262,6 +263,7 @@ tr.out td{color:#a3a8bb}
  .pin{padding:10px 10px 16px}.subbar{padding:8px 10px 7px}
  .cards,.facts{grid-template-columns:1fr}
  .simres{grid-template-columns:1fr}
+ .sd{flex-wrap:wrap;row-gap:4px}.sd select{width:100%}
  .row{grid-template-columns:72px 1fr auto;gap:8px;padding:9px 10px}
  .ft .asof{display:none}
  th.mx,td.mx{display:none}
@@ -637,7 +639,7 @@ function simBox(){
  const g=el('div','sim');
  SIMD.forEach(c=>{const x=D[c];const d=el('label','sd','<span class="sw" style="background:'+tcol(x.t)+'"></span><span>'+esc(x.n)+'</span>');
   const s=el('select');s.setAttribute('aria-label',x.n+' 아부다비 순위');
-  for(let i=1;i<=11;i++){const o=el('option',null,i<=10?i+'위 (+'+PTS[i-1]+')':'11위↓·리타이어');o.value=i;if(SIM[c]===i)o.selected=true;s.append(o)}
+  for(let i=1;i<=11;i++){const o=el('option',null,i<=10?i+'위 +'+PTS[i-1]:'무득점');o.value=i;if(SIM[c]===i)o.selected=true;s.append(o)}
   s.onchange=()=>{const v=+s.value;if(v<=10){const other=SIMD.find(k=>k!==c&&SIM[k]===v);if(other)SIM[other]=SIM[c]}SIM[c]=v;store.set('sim',SIM);show('pick')};
   d.append(s);g.append(d)});
  w.append(g);
