@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>F1 시즌 피날레 가이드</title>
+<title>F1 2026 시즌 최종 결과</title>
 <style>
 /* 갤러리 게시글 iframe 전용: 프레임 안에서만 스크롤, 외부 링크·외부 리소스·모달 없음 */
 :root{--navy:#29367c;--navy-l:#3b4890;--gold:#f2b632;--gold-bg:#fff4d9;--gold-ink:#8a5a00;--ink:#1d2133;--sub:#646a82;--line:#e3e6ef;--bg:#f5f6fa;--card:#fff;--soft:#f8f9fc;--red:#d6402f;--redbg:#fdeeec;--live:#16794a;--livebg:#e5f5ec;--lock:#2f6fd6;--lockbg:#e8f0fd;
@@ -77,7 +77,7 @@ ul.pts b{color:var(--ink)}
 
 /* 막대 */
 .bars{display:flex;flex-direction:column;gap:6px}
-.bar{display:grid;grid-template-columns:62px 1fr 64px;gap:8px;align-items:center;font-size:13px}
+.bar{display:grid;grid-template-columns:78px 1fr 70px;gap:8px;align-items:center;font-size:13px}
 .bar .nm{font-weight:800;white-space:nowrap}
 .bar .tr{height:10px;background:#eef0f6;border-radius:99px;overflow:hidden}
 .bar .tr span{display:block;height:100%;border-radius:99px}
@@ -241,7 +241,8 @@ tr.out td{color:#a3a8bb}
 .rr.win .n:after{content:"적중";font-size:10px;background:#22a061;color:#fff;border-radius:4px;padding:0 4px;margin-left:2px}
 .rr .p{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
 .rr.ord{grid-template-columns:1fr 70px 44px}
-.rr.ord .n{font-size:12px}
+.rr.ord .n{font-size:12px;white-space:normal;overflow:visible;flex-wrap:wrap;line-height:1.35}
+@media (max-width:420px){.rr.ord{grid-template-columns:1fr 56px 40px}}
 
 /* 갤러리 밖 차단 화면 */
 .gate{display:none;height:100%;min-height:300px;align-items:center;justify-content:center;padding:20px;background:var(--bg)}
@@ -274,7 +275,7 @@ tr.out td{color:#a3a8bb}
 </style>
 </head>
 <body>
-<div class="gate"><div class="in"><img class="mimg" alt=""><b>이 정보는 디시인사이드 갤러리에서만 볼 수 있어요</b><p>F1 시즌 피날레 가이드와 순위 예측 투표는 갤러리 게시물에서 볼 수 있어요.</p><a id="gateLink" href="" target="_blank" rel="noopener">갤러리에서 보기</a></div></div>
+<div class="gate"><div class="in"><img class="mimg" alt=""><b>이 정보는 디시인사이드 갤러리에서만 볼 수 있어요</b><p>F1 2026 시즌 최종 결과와 예측 결과는 갤러리 게시물에서 볼 수 있어요.</p><a id="gateLink" href="" target="_blank" rel="noopener">갤러리에서 보기</a></div></div>
 <div class="app">
  <div class="top">
   <div class="t1">
@@ -285,14 +286,14 @@ tr.out td{color:#a3a8bb}
   </div>
   <div class="next" id="next"></div>
   <div class="tabs" role="tablist" aria-label="보기 선택">
-   <button class="tab" role="tab" data-v="hot" type="button">피날레</button>
-   <button class="tab" role="tab" data-v="pick" type="button">순위 예측<span class="dot" id="pdot"></span></button>
+   <button class="tab" role="tab" data-v="hot" type="button">최종 결과</button>
+   <button class="tab" role="tab" data-v="pick" type="button">예측 결과</button>
    <button class="tab" role="tab" data-v="sch" type="button">일정</button>
-   <button class="tab" role="tab" data-v="tbl" type="button">순위표</button>
+   <button class="tab" role="tab" data-v="tbl" type="button">최종 순위</button>
   </div>
  </div>
  <div class="panel" id="panel" role="tabpanel"></div>
- <div class="ft"><span class="msg">예측 투표는 <b>이 게시물 안에서만</b> · 결과와 적중은 <b>레이스 후 이 게시물</b>에 정리됩니다</span><span class="asof" id="asof"></span></div>
+ <div class="ft"><span class="msg"><b>2026 시즌 최종 결과</b> · 예측 투표에 참여해 주셔서 감사합니다</span><span class="asof" id="asof"></span></div>
 </div>
 
 <script>
@@ -321,42 +322,42 @@ document.querySelectorAll('.mimg').forEach(i=>i.src=MANDU);
  if(/^\d{1,12}$/.test(n)){a.href=b+'view/?id='+g+'&no='+n;a.textContent='게시글에서 보기'}else a.href=b+'lists/?id='+g}catch(e){}})();
 
 /*F1-DATA-START*/
-/* 기준: 카타르 GP(R21) 종료 후 F1 공식 순위. 시간은 모두 한국시간(KST) */
-const INFO={asof:'2026년 12월 2일(수), 한국시간',round:'R22 아부다비 GP',range:'12/4(금) – 12/6(일)',maxPts:25};
+/* 기준: 2026 시즌 최종(아부다비 GP R22 종료, 노리스 5초 페널티 반영). 시간은 모두 한국시간(KST) */
+const INFO={asof:'2026년 12월 7일(월)',total:122};
 const SESS=[
- {gp:'qat',s:'연습 1',d:'2026-11-27',t:'22:30',len:60},
- {gp:'qat',s:'연습 2',d:'2026-11-28',t:'02:00',len:60},
- {gp:'qat',s:'연습 3',d:'2026-11-28',t:'23:30',len:60},
- {gp:'qat',s:'예선',d:'2026-11-29',t:'03:00',len:60},
- {gp:'qat',s:'결승',d:'2026-11-30',t:'01:00',len:120,race:1},
  {gp:'abu',s:'연습 1',d:'2026-12-04',t:'18:30',len:60},
  {gp:'abu',s:'연습 2',d:'2026-12-04',t:'22:00',len:60},
  {gp:'abu',s:'연습 3',d:'2026-12-05',t:'19:30',len:60},
- {gp:'abu',s:'예선',d:'2026-12-05',t:'23:00',len:60},
- {gp:'abu',s:'결승',d:'2026-12-06',t:'22:00',len:120,race:1}
+ {gp:'abu',s:'예선',d:'2026-12-05',t:'23:00',len:60,note:'폴포지션 하자르 (생애 첫 폴)'},
+ {gp:'abu',s:'결승',d:'2026-12-06',t:'22:00',len:120,race:1,note:'우승 베르스타펜 · 2위 피아스트리 · 3위 안토넬리'},
+ {gp:'qat',s:'예선',d:'2026-11-29',t:'03:00',len:60},
+ {gp:'qat',s:'결승',d:'2026-11-30',t:'01:00',len:120,race:1,note:'우승 안토넬리 · 2위 러셀 · 3위 피아스트리'}
 ];
-const GP={qat:'R21 카타르 GP',abu:'R22 아부다비 GP · 최종전'};
+const GP={abu:'R22 아부다비 GP · 최종전',qat:'R21 카타르 GP'};
 const TM={MER:['메르세데스','#00a19c'],FER:['페라리','#e8002d'],RBR:['레드불','#3671c6'],MCL:['맥라렌','#ff8000'],RB:['레이싱 불스','#6c98ff'],ALP:['알핀','#0093cc'],HAA:['하스','#8f959e'],AUD:['아우디','#b4202b'],WIL:['윌리엄스','#1868db'],AST:['애스턴 마틴','#229971'],CAD:['캐딜락','#5f6368']};
-/* [코드, 이름, 팀, 점수, 아부다비 출전 여부] — 순서는 공식 순위 그대로 */
+/* [코드, 이름, 팀, 최종 점수, 카타르 후 점수, 카타르 후 순위] — 순서는 최종 순위 */
 const DRV=[
- ['ANT','안토넬리','MER',427,1],['VER','베르스타펜','RBR',316,1],['RUS','러셀','MER',282,1],['HAM','해밀턴','FER',275,1],
- ['NOR','노리스','MCL',274,1],['LEC','르클레르','FER',256,1],['PIA','피아스트리','MCL',182,1],['HAD','하자르','RBR',126,1],
- ['LAW','로슨','RB',91,1],['GAS','가슬리','ALP',52,1],['LIN','린드블라드','RB',38,1],['COL','콜라핀토','ALP',35,1],
- ['BEA','베어먼','HAA',23,1],['BOR','보르톨레토','AUD',15,1],['HUL','휠켄베르크','AUD',14,1],['SAI','사인츠','WIL',11,1],
- ['OCO','오콘','HAA',7,0],['ALO','알론소','AST',7,1],['ALB','알본','WIL',5,1],['TSU','쓰노다','RB',1,0],
- ['HIR','히라카와','HAA',1,0],['STR','스트롤','AST',0,1],['BOT','보타스','CAD',0,1],['PER','페레스','CAD',0,1],['CAM','카마라','HAA',0,1]
+ ['ANT','안토넬리','MER',442,427,1],['VER','베르스타펜','RBR',341,316,2],['RUS','러셀','MER',294,282,3],['NOR','노리스','MCL',284,274,5],
+ ['HAM','해밀턴','FER',283,275,4],['LEC','르클레르','FER',262,256,6],['PIA','피아스트리','MCL',200,182,7],['HAD','하자르','RBR',130,126,8],
+ ['LAW','로슨','RB',91,91,9],['GAS','가슬리','ALP',54,52,10],['LIN','린드블라드','RB',38,38,11],['COL','콜라핀토','ALP',35,35,12],
+ ['BEA','베어먼','HAA',24,23,13],['BOR','보르톨레토','AUD',15,15,14],['HUL','휠켄베르크','AUD',14,14,15],['SAI','사인츠','WIL',11,11,16],
+ ['OCO','오콘','HAA',7,7,17],['ALO','알론소','AST',7,7,18],['ALB','알본','WIL',5,5,19],['TSU','쓰노다','RB',1,1,20],
+ ['HIR','히라카와','HAA',1,1,21],['STR','스트롤','AST',0,0,22],['BOT','보타스','CAD',0,0,23],['PER','페레스','CAD',0,0,24],['CAM','카마라','HAA',0,0,25]
 ];
-const TEAMS=[['MER',709],['FER',531],['RBR',456],['MCL',456],['RB',116],['ALP',87],['HAA',31],['AUD',29],['WIL',16],['AST',7],['CAD',0]];
-/* 카타르 결승 TOP 10 */
-const QAT=['ANT','RUS','PIA','VER','NOR','HAM','LEC','HAD','LAW','BOR'];
-/* 예측 문항에 쓰는 후보 */
-const WIN_PICK=['ANT','RUS','VER','NOR','PIA','HAM','LEC','HAD'];
+/* [팀, 최종 점수, 카타르 후 점수, 카타르 후 순위] */
+const TEAMS=[['MER',736,709,1],['FER',545,531,2],['RBR',485,456,3],['MCL',484,456,4],['RB',116,116,5],['ALP',89,87,6],['HAA',32,31,7],['AUD',29,29,8],['WIL',16,16,9],['AST',7,7,10],['CAD',0,0,11]];
+/* 아부다비 결승 TOP 10 (페널티 반영 최종 분류) */
+const ABU=['VER','PIA','ANT','RUS','NOR','HAM','LEC','HAD','GAS','BEA'];
 const FIGHT=['RUS','HAM','NOR','LEC'];
-/* 예측 투표 서버 (Cloudflare Worker) · 마감은 결승 시작과 같음(서버도 동일) */
-const VOTE_API="https://f1-vote.dc-sports.workers.dev";
-const TS_SITEKEY="0x4AAAAAAGb3wYJdImf2s7bz";
-/* 아부다비 결과가 나오면 채우기: {W:'우승',P:'폴',O:['3위','4위','5위','6위'],T:'RBR|MCL'} */
-const RESULT=null;
+/* 정답 */
+const RESULT={W:'VER',P:'HAD',O:['RUS','NOR','HAM','LEC'],T:'RBR'};
+/* 갤러 예측 최종 집계 (투표 서버, 마감 후 스냅샷) */
+const POLL={total:122,
+ W:{VER:54,ANT:48,RUS:14,LEC:2,NOR:2,HAM:1,OTH:1},
+ P:{ANT:55,VER:40,RUS:18,NOR:5,LEC:2,HAM:1,OTH:1},
+ O3:{RUS:84,NOR:24,HAM:14},
+ O:{'RUS-NOR-HAM-LEC':62,'RUS-HAM-NOR-LEC':20,'NOR-RUS-HAM-LEC':18,'HAM-NOR-RUS-LEC':8,'NOR-HAM-RUS-LEC':6},
+ T:{RBR:73,MCL:49}};
 /*F1-DATA-END*/
 
 /* ---------- 공통 ---------- */
@@ -365,377 +366,174 @@ const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=nu
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const DOW=['일','월','화','수','목','금','토'];
 const PTS=[25,18,15,12,10,8,6,4,2,1];
-const D={};DRV.forEach(([c,n,t,p,run],i)=>D[c]={c,n,t,p,run,i});
-const nm=c=>c==='OTH'?'그 외':D[c].n;
+const D={};DRV.forEach(([c,n,t,p,p0,r0],i)=>D[c]={c,n,t,p,p0,r0,i});
+const nm=c=>c==='OTH'||!D[c]?'그 외':D[c].n;
 const tcol=t=>TM[t][1];
 SESS.forEach(s=>{s.ko=new Date(s.d+'T'+s.t+':00+09:00')});
-const RACE=SESS.filter(s=>s.gp==='abu'&&s.race)[0];
 const dlabel=d=>{const x=new Date(d+'T12:00:00+09:00');return (x.getMonth()+1)+'/'+x.getDate()+'('+DOW[x.getDay()]+')'};
 const ampm=t=>{const h=+t.slice(0,2);return h<7?'새벽':h<12?'오전':h<18?'오후':'밤'};
-function sstate(s){const n=Date.now(),k=s.ko.getTime();if(n<k)return['pre','예정'];if(n<k+s.len*60000)return['live','진행 중'];return['end','종료']}
-const closed=()=>Date.now()>=RACE.ko.getTime();
-function dur(ms){const s=Math.max(0,Math.floor(ms/60000));const d=Math.floor(s/1440),h=Math.floor(s%1440/60),m=s%60;return d>0?d+'일 '+h+'시간':h>0?h+'시간 '+m+'분':m+'분'}
+const pct=v=>Math.round(v/POLL.total*1000)/10;
 const panel=$('#panel');
 const OPS=/[?&]ops\b/.test(location.search);
-const store={get(k){try{return JSON.parse(localStorage.getItem('f1fin_'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('f1fin_'+k,JSON.stringify(v))}catch(e){}}};
-async function copyText(txt,ta,msg){try{await navigator.clipboard.writeText(txt);msg.textContent='복사했어요. 이 글 댓글에 붙여넣어 주세요!'}catch(e){ta.hidden=false;ta.value=txt;ta.focus();ta.select();msg.textContent='선택된 내용을 Ctrl+C(길게 눌러 복사)로 복사해 주세요'}}
-
-/* 확정 여부 계산: 아래 순위가 따라올 수 없고, 위 순위를 따라잡을 수 없으면 확정 */
-function locks(rows,max){return rows.map((r,i)=>{const mx=r.p+(r.run?max:0);
- const drop=rows.some((o,j)=>j>i&&o.p+(o.run?max:0)>=r.p);const rise=rows.some((o,j)=>j<i&&o.p<=mx);return !drop&&!rise})}
-const DROWS=DRV.map(x=>D[x[0]]);
-const DLOCK=locks(DROWS,INFO.maxPts);
-const TROWS=TEAMS.map(([t,p])=>({t,p,run:1}));
-const TLOCK=locks(TROWS,PTS[0]+PTS[1]);
+const store={get(k){try{return JSON.parse(localStorage.getItem('f1fin_'+k))}catch(e){return null}}};
+const sw=c=>'<span style="display:inline-block;width:3px;height:13px;border-radius:2px;margin-right:6px;vertical-align:-2px;background:'+c+'"></span>';
+/* 이 기기에서 투표했던 예측 (지난주 투표 화면이 저장해 둔 값) */
+const voted=store.get('voted');
+const MY=voted&&voted.s&&voted.s.O?voted.s:null;
+const hits=s=>[s.W===RESULT.W,s.P===RESULT.P,s.O.join()===RESULT.O.join(),s.T===RESULT.T];
 
 /* ---------- 상단 ---------- */
 function renderTop(){
- $('#rng').textContent=INFO.round+' · KST';
- $('#stat').innerHTML='<span>남은 경기 <b>1</b></span><span>최대 <b>'+INFO.maxPts+'</b>점</span><span>3위 경쟁 <b>3</b>명</span>';
- $('#asof').textContent='정리 '+INFO.asof.replace(', 한국시간','');
- renderNext();
-}
-function renderNext(){
- const n=Date.now();const box=$('#next');
- const live=SESS.find(s=>sstate(s)[0]==='live');
- const nx=live||SESS.find(s=>s.ko.getTime()>n);
- if(!nx){box.innerHTML='<span class="k">시즌 종료</span><span class="m">최종 순위와 예측 적중은 이 게시물에 정리됩니다</span>';return}
- const lab=(nx.gp==='abu'?'아부다비':'카타르')+' '+nx.s;
- box.innerHTML='<span class="k'+(live?' lv':'')+'">'+(live?'LIVE':'NEXT')+'</span><span class="m">'+dlabel(nx.d)+' '+nx.t+' '+lab+(nx.race&&!live?' · 예측 마감':'')+'</span><span class="cd">'+(live?'진행 중':dur(nx.ko.getTime()-n)+' 후')+'</span>';
- $('#pdot').hidden=closed()||!!voted;
+ $('#rng').textContent='2026 시즌 최종 · KST';
+ $('#stat').innerHTML='<span>챔피언 <b>안토넬리</b></span><span>예측 참여 <b>'+POLL.total+'</b>명</span>';
+ $('#asof').textContent='정리 '+INFO.asof;
+ $('#next').innerHTML='<span class="k">시즌 종료</span><span class="m">아부다비 우승 베르스타펜 · 러셀 드라이버 3위 · 레드불 팀 3위(1점 차)</span><span class="cd">FINAL</span>';
 }
 
-/* ---------- 탭 1: 피날레 ---------- */
+/* ---------- 탭 1: 최종 결과 ---------- */
 function barRows(codes,base){const mx=Math.max(...codes.map(c=>D[c].p)),mn=base;
- const w=el('div','bars');codes.forEach((c,i)=>{const x=D[c];const g=i?'<span class="gap">−'+(D[codes[0]].p-x.p)+'</span>':'';
-  w.append(el('div','bar','<span class="nm">'+esc(x.n)+'</span><span class="tr"><span style="width:'+Math.max(6,(x.p-mn)/(mx-mn)*100)+'%;background:'+tcol(x.t)+'"></span></span><span class="v">'+x.p+g+'</span>'))});
+ const w=el('div','bars');codes.forEach((c,i)=>{const x=D[c];const g='<span class="gap">+'+(x.p-x.p0)+'</span>';
+  w.append(el('div','bar','<span class="nm">'+(i+3)+'위 '+esc(x.n)+'</span><span class="tr"><span style="width:'+Math.max(6,(x.p-mn)/(mx-mn)*100)+'%;background:'+tcol(x.t)+'"></span></span><span class="v">'+x.p+g+'</span>'))});
  return w}
 function viewHot(){
  const p=el('div','pin');
- p.append(el('p','lead','챔피언은 정해졌고 <b>최종전 하나</b>만 남았어요. 아직 안 끝난 싸움 두 개를 정리했어요. 시간은 모두 한국시간.'));
+ p.append(el('p','lead','<b>2026 시즌이 끝났어요.</b> 최종전에서 남아 있던 두 싸움의 결말과 아부다비 결과를 정리했어요.'));
  const g=el('div','cards');
- /* 드라이버 3위 */
  const c1=el('article','mc');
- c1.append(el('div','hd','<span class="meta">드라이버 순위 · 남은 최대 '+INFO.maxPts+'점</span><span class="tt">3위 싸움: 러셀 vs 해밀턴 vs 노리스</span>'));
- const b1=el('div','bd');b1.append(barRows(FIGHT,240));
- b1.append(el('ul','pts','<li>러셀이 해밀턴·노리스보다 <b>앞에서 완주하면 3위 확정</b></li><li>해밀턴은 7점, 노리스는 8점 뒤져 있어 러셀보다 크게 앞서야 역전</li><li>르클레르는 26점 차라 <b>3위는 불가</b>, 4위까지는 가능</li>'));
- c1.append(b1);c1.append(cmtLine('3~6위 최종 순서'));g.append(c1);
- /* 팀 3위 */
+ c1.append(el('div','hd','<span class="meta">드라이버 순위 · 최종</span><span class="tt">3위는 러셀, 노리스·해밀턴은 1점 차</span>'));
+ const b1=el('div','bd');b1.append(barRows(['RUS','NOR','HAM','LEC'],240));
+ b1.append(el('ul','pts','<li>러셀이 아부다비 <b>4위</b>(+12점)로 드라이버 <b>3위 확정</b></li><li>노리스는 결승선을 4위로 통과했지만 <b>5초 페널티</b>로 5위. 그래도 해밀턴(6위)을 1점 앞서 시즌 4위</li><li>르클레르는 7위로 마쳐 시즌 6위</li>'));
+ c1.append(b1);g.append(c1);
  const c2=el('article','mc red');
- c2.append(el('div','hd','<span class="meta">컨스트럭터 순위 · 팀 최대 '+(PTS[0]+PTS[1])+'점</span><span class="tt">팀 3위: 레드불 456 = 맥라렌 456</span>'));
+ c2.append(el('div','hd','<span class="meta">컨스트럭터 순위 · 최종</span><span class="tt">팀 3위: 레드불 485 vs 맥라렌 484</span>'));
  const b2=el('div','bd');
- b2.append(el('div','two','<div class="big" style="border-color:'+tcol('RBR')+'">레드불<small>베르스타펜 · 하자르</small></div><div class="big" style="border-color:'+tcol('MCL')+'">맥라렌<small>노리스 · 피아스트리</small></div>'));
- b2.append(el('ul','pts','<li>카타르에서 맥라렌 25점, 레드불 16점을 더해 <b>완전 동점</b>이 됐어요</li><li>두 대 합산 점수가 높은 팀이 3위. 끝까지 같으면 우승 횟수 등 카운트백으로 가려요</li><li>2위 페라리(531)와 1위 메르세데스(709)는 이미 확정</li>'));
- c2.append(b2);c2.append(cmtLine('팀 3위'));g.append(c2);
+ b2.append(el('div','two','<div class="big" style="border-color:'+tcol('RBR')+';background:#eef3fc">레드불 <small>3위 · 485점 (+29)</small></div><div class="big" style="border-color:'+tcol('MCL')+'">맥라렌<small>4위 · 484점 (+28)</small></div>'));
+ b2.append(el('ul','pts','<li>결승 직후엔 맥라렌이 1점 앞섰지만, 노리스가 마지막 랩 직전 러셀과 싸우다 <b>코스 밖으로 나가 이득</b>을 봤다는 판정으로 <b>5초 페널티</b></li><li>노리스가 4위→5위로 내려가며 2점이 빠져 <b>레드불이 1점 차 3위</b></li><li>맥라렌은 재심(Right of Review) 요청을 검토 중이라고 밝혔어요. 결과가 바뀌면 이 게시물에 반영할게요</li>'));
+ c2.append(b2);g.append(c2);
  p.append(g);
- /* CTA */
  const cta=el('button','cta');cta.type='button';
- cta.innerHTML='<img alt="" src="'+MANDU+'"><span><b>남은 순위, <em>내 예측</em>은?</b><small>4문항 고르고 투표하면 갤러들의 예측도 볼 수 있어요</small></span><span class="go">'+(closed()?'결과 보기':voted?'투표 현황':'투표하기')+'</span>';
+ cta.innerHTML='<img alt="" src="'+MANDU+'"><span><b>갤러 '+POLL.total+'명의 예측, <em>결과는?</em></b><small>'+(MY?'내 예측 적중 개수도 확인해 보세요':'문항별 적중률과 정답을 정리했어요')+'</small></span><span class="go">예측 결과</span>';
  cta.onclick=()=>show('pick');p.append(cta);
- /* 확정 */
- p.append(el('div','sec','이미 확정된 것'));
+ p.append(el('div','sec','2026 시즌 최종 순위'));
  const lk=el('div','locks');
- [['드라이버 챔피언','안토넬리',D.ANT.p+'점'],['드라이버 2위','베르스타펜',D.VER.p+'점'],['컨스트럭터 챔피언','메르세데스','709점'],['컨스트럭터 2위','페라리','531점'],['드라이버 7위','피아스트리',D.PIA.p+'점']]
+ [['드라이버 챔피언','안토넬리',D.ANT.p+'점'],['드라이버 2위','베르스타펜',D.VER.p+'점'],['드라이버 3위','러셀',D.RUS.p+'점'],['컨스트럭터 챔피언','메르세데스','736점'],['컨스트럭터 2위','페라리','545점'],['컨스트럭터 3위','레드불','485점']]
   .forEach(([a,b,c])=>lk.append(el('div','lk','<small>'+a+'</small><b>'+b+'</b><span>'+c+'</span>')));
  p.append(lk);
- p.append(el('p','note','베르스타펜은 카타르 4위로 러셀과 34점 차가 돼 2위를 굳혔어요(남은 최대 25점).'));
- /* 알고 보면 좋은 것 */
- p.append(el('div','sec','최종전 전에 알고 보면 좋은 6가지'));
+ p.append(el('div','sec','최종전에서 나온 이야기'));
  const f=el('div','facts');
- [['20세 최연소 챔피언','안토넬리(메르세데스)가 11월 1일 멕시코 GP에서 역대 최연소(20세 68일)로 챔피언을 확정했습니다. 이탈리아 드라이버로는 1953년 아스카리 이후 73년 만입니다.'],
-  ['카타르는 메르세데스 1-2','안토넬리 우승, 러셀 2위, 피아스트리 3위. 베르스타펜 4위, 노리스 5위, 해밀턴 6위, 르클레르 7위로 들어왔습니다.'],
-  ['3위 싸움이 7점 차 안으로','카타르 전 3점 차 안에 있던 세 명 중 러셀이 2위 18점을 챙기며 앞으로 나섰습니다. 해밀턴과 노리스는 1점 차.'],
-  ['팀 3위는 완전 동점','레드불과 맥라렌이 456점으로 나란히 섰습니다. 최종전은 두 대의 합산 싸움입니다.'],
-  ['하스 신인 카마라 두 번째 레이스','오콘이 시즌 중 팀을 떠나 하스는 라파엘 카마라를 내보내고 있습니다. 카타르 데뷔전은 16위. 카마라는 2027 하스 정식 드라이버로 확정됐습니다.'],
-  ['2027 라인업은 거의 그대로','대부분 팀이 2027 드라이버를 그대로 확정했습니다. 바뀌는 곳은 하스뿐이고, 하스의 남은 한 자리가 마지막 빈자리입니다(보도).']]
+ [['베르스타펜, 마지막 2랩에서 역전승','4번 그리드에서 출발해 초반 2위로 올라섰고, 종료 2랩을 남기고 피아스트리를 넘어 시즌 5승째로 시즌을 마쳤어요.'],
+  ['하자르 생애 첫 폴, 결과는 8위','하자르가 레드불에서 처음 폴포지션을 잡았지만 출발이 아쉬워 8위. 아부다비 폴시터가 11년 연속 우승하던 기록도 끊겼어요.'],
+  ['노리스 5초 페널티가 바꾼 팀 순위','결승선은 러셀보다 0.7초 앞섰지만 페널티로 순위가 바뀌었고, 그 2점이 레드불과 맥라렌의 3위를 갈랐어요.'],
+  ['챔피언 안토넬리는 3위로 마무리','아부다비 3위(+15점)로 442점. 20세 최연소 챔피언 시즌을 포디움으로 끝냈어요.']]
   .forEach(([a,b],i)=>f.append(el('div','fact','<b><i>'+(i+1)+'</i>'+a+'</b>'+b)));
  p.append(f);
- /* 카타르 결과 */
- p.append(el('div','sec','R21 카타르 결승 TOP 10'));
+ p.append(el('div','sec','R22 아부다비 결승 TOP 10'));
  const l=el('div','list');
- QAT.forEach((c,i)=>{const x=D[c];l.append(el('div','row','<div class="tm">'+(i+1)+'위<small>+'+PTS[i]+'점</small></div><div class="ss"><span class="sw" style="display:inline-block;width:3px;height:13px;border-radius:2px;margin-right:6px;vertical-align:-2px;background:'+tcol(x.t)+'"></span>'+esc(x.n)+'<small>'+TM[x.t][0]+'</small></div><div></div>'))});
+ ABU.forEach((c,i)=>{const x=D[c];const pen=c==='NOR'?' <span class="bd2 f">5초 페널티 · 4→5위</span>':'';
+  l.append(el('div','row','<div class="tm">'+(i+1)+'위<small>+'+PTS[i]+'점</small></div><div class="ss">'+sw(tcol(x.t))+esc(x.n)+pen+'<small>'+TM[x.t][0]+'</small></div><div></div>'))});
  p.append(l);
- p.append(el('p','note','알론소·스트롤·린드블라드는 리타이어. 기준: F1 공식 결과·순위, 주요 매체 보도'));
+ p.append(el('p','note','폴포지션 하자르. 기준: F1 공식 결과와 주요 매체 보도(페널티 반영 최종 분류)'));
  return p;
 }
-function cmtLine(what){const c=el('div','cmt','<b>예측 투표</b><span>'+what+', 예측 탭에서 투표해 주세요</span>');const b=el('button',null,'투표하기');b.type='button';b.onclick=()=>show('pick');c.append(b);return c}
 
-/* ---------- 탭 2: 순위 예측 ---------- */
-let S=store.get('pick')||{W:null,P:null,O:FIGHT.slice(),T:null,oTouched:false};
-const save=()=>store.set('pick',S);
-function pickChips(key,list){const w=el('div','chips');
- list.concat(['OTH']).forEach(c=>{const b=el('button','chip',(c==='OTH'?'':'<i style="background:'+tcol(D[c].t)+'"></i>')+nm(c));b.type='button';b.setAttribute('aria-pressed',S[key]===c);b.disabled=closed();
-  b.onclick=()=>{S[key]=S[key]===c?null:c;save();show('pick')};w.append(b)});return w}
-function qBox(no,title,sub,done){const q=el('div','q');q.append(el('div','qh','<b><i>Q'+no+'</i>'+title+'</b><small>'+sub+'</small>'+(done?'<span class="ok">✓ 선택</span>':'')));return q}
-
-/* 예측 순서가 수학적으로 가능한지 확인하고, 가능한 예시 한 가지를 찾는다 */
-function scenario(order,W){
- const opts=[1,2,3,4,5,6,7,8,9,10,11];let best=null;
- const fp=(c,pos)=>D[c].p+(pos<=10?PTS[pos-1]:0);
- const [a,b,c,d]=order;
- for(const pa of opts)for(const pb of opts)for(const pc of opts)for(const pd of opts){
-  const ps=[pa,pb,pc,pd];const used=ps.filter(x=>x<=10);if(new Set(used).size!==used.length)continue;
-  if(W&&FIGHT.includes(W)){if(ps[order.indexOf(W)]!==1)continue}else if(W&&ps.includes(1))continue;
-  const f=order.map((x,i)=>fp(x,ps[i]));if(!(f[0]>f[1]&&f[1]>f[2]&&f[2]>f[3]))continue;
-  const cost=ps.reduce((s,x)=>s+x,0);if(!best||cost<best.cost)best={ps,cost,f};
- }
- return best;
-}
-function predText(){
- const L=['[F1 피날레 예측]','아부다비 우승: '+nm(S.W),'아부다비 폴: '+nm(S.P),'최종 3~6위: '+S.O.map(nm).join(' > '),'팀 3위: '+TM[S.T][0]];
- return L.join('\n');
-}
+/* ---------- 탭 2: 예측 결과 ---------- */
 function viewPick(){
  const p=el('div','pin');
  if(OPS)p.append(opsBox());
- const isClosed=closed();
- if(isClosed)p.append(el('div','closed','예측은 결승 시작('+dlabel(RACE.d)+' '+RACE.t+')에 마감됐어요. 결과와 적중은 이 게시물에 정리됩니다.'));
- else p.append(el('p','lead','4문항 고르고 <b>투표</b>하면 갤러들의 예측 현황을 볼 수 있어요. 1인 1표, 마감은 <b>'+dlabel(RACE.d)+' '+RACE.t+' 결승 시작</b>까지 ('+dur(RACE.ko.getTime()-Date.now())+' 남음).'));
- /* Q1 Q2 */
- const q1=qBox(1,'아부다비 우승','누가 시즌 마지막 레이스를 가져갈까',!!S.W);q1.append(pickChips('W',WIN_PICK));p.append(q1);
- const q2=qBox(2,'아부다비 폴포지션','12/5(토) 23:00 예선',!!S.P);q2.append(pickChips('P',WIN_PICK));p.append(q2);
- /* Q3 */
- const q3=qBox(3,'드라이버 최종 3~6위','위아래 버튼으로 순서 정하기',S.oTouched);
- const o=el('div','ord');
- S.O.forEach((c,i)=>{const x=D[c];const it=el('div','oi','<span class="p">'+(i+3)+'위</span><span class="d"><span style="display:inline-block;width:3px;height:13px;border-radius:2px;margin-right:6px;vertical-align:-2px;background:'+tcol(x.t)+'"></span>'+esc(x.n)+'<small>현재 '+x.p+'점</small></span>');
-  const mv=el('span','mv');const up=el('button',null,'▲'),dn=el('button',null,'▼');up.type=dn.type='button';up.setAttribute('aria-label',x.n+' 위로');dn.setAttribute('aria-label',x.n+' 아래로');
-  up.disabled=isClosed||i===0;dn.disabled=isClosed||i===S.O.length-1;
-  const sw=(a,b)=>{[S.O[a],S.O[b]]=[S.O[b],S.O[a]];S.oTouched=true;save();show('pick')};
-  up.onclick=()=>sw(i,i-1);dn.onclick=()=>sw(i,i+1);mv.append(up,dn);it.append(mv);o.append(it)});
- q3.append(o);
- if(!isClosed&&!S.oTouched){const ok=el('button','fill','지금 순서 그대로 예측할게요');ok.type='button';ok.onclick=()=>{S.oTouched=true;save();show('pick')};q3.append(ok)}
- const sc=scenario(S.O,S.W);
- if(!sc){q3.append(el('div','warn',S.O.indexOf('LEC')<S.O.indexOf('RUS')?'르클레르는 러셀과 26점 차라 남은 25점으로는 앞설 수 없어요. 순서를 바꿔 주세요.':'이 순서는 '+(S.W?'고른 우승자와 함께는 ':'')+'점수상 나올 수 없어요. 순서나 우승 예측을 바꿔 주세요.'))}
- else{const ex=S.O.map((c,i)=>D[c].n+' '+(sc.ps[i]<=10?sc.ps[i]+'위':'무득점')).join(', ');
-  q3.append(el('div','hint','이렇게 되면 가능: <b>'+esc(ex)+'</b> → '+S.O.map((c,i)=>D[c].n+' '+sc.f[i]).join(' · '))) }
- p.append(q3);
- /* Q4 */
- const q4=qBox(4,'컨스트럭터 3위','현재 456점 동점',!!S.T);
- const two=el('div','two');
- [['RBR','베르스타펜 · 하자르'],['MCL','노리스 · 피아스트리']].forEach(([t,s])=>{const b=el('button','big',TM[t][0]+'<small>'+s+'</small>');b.type='button';b.setAttribute('aria-pressed',S.T===t);b.style.borderColor=S.T===t?tcol(t):'';b.disabled=isClosed;
-  b.onclick=()=>{S.T=t;save();show('pick')};two.append(b)});
- q4.append(two);p.append(q4);
- /* 내 예측 + 투표 */
- const miss=[];if(!S.W)miss.push('Q1 우승');if(!S.P)miss.push('Q2 폴');if(!S.oTouched)miss.push('Q3 순서');if(!S.T)miss.push('Q4 팀 3위');
- const out=el('div','out'+(miss.length||!sc?' miss':''));
- out.append(el('div','h4','내 예측'));
- needTS=false;
- if(miss.length){out.append(el('pre',null,'아직 안 고른 문항: '+miss.join(', ')))}
- else if(!sc){out.append(el('pre',null,'Q3 순서를 점수상 가능한 순서로 바꿔 주세요.'))}
- else{
-  const txt=predText();out.append(el('pre',null,esc(txt.split('\n').slice(1).join('\n'))));
-  if(RESULT){const hit=[S.W===RESULT.W,S.P===RESULT.P,S.O.join()===RESULT.O.join(),S.T===RESULT.T];
-   out.append(el('div','score',['우승','폴','3~6위','팀 3위'].map((x,i)=>'<span class="'+(hit[i]?'hit':'')+'">'+x+' '+(hit[i]?'적중':'×')+'</span>').join('')+'<span>'+hit.filter(Boolean).length+'/4</span>'))}
-  out.append(voteBox());
-  const s2=el('div','sub2','<span>댓글로도 남겨 주세요</span>');const cp=el('button',null,'댓글용 텍스트 복사');cp.type='button';const msg=el('span');
-  const ta=el('textarea');ta.hidden=true;ta.readOnly=true;ta.setAttribute('aria-label','댓글용 예측 텍스트');
-  cp.onclick=()=>copyText(txt,ta,msg);s2.append(cp,msg);out.append(s2,ta);
- }
- p.append(out);
- /* 갤러 예측 현황 */
- p.append(el('div','sec','갤러 예측 현황'));
- const rb=el('div','res');rb.id='res';rb.append(resultsEl());p.append(rb);
- if(!RES||Date.now()-resAt>60000)loadRes().then(refreshRes);
- if(needTS)requestAnimationFrame(mountTS);
- /* 시뮬레이터 */
- p.append(el('div','sec','경우의 수 계산기'));
- p.append(simBox());
+ p.append(el('div','closed','예측 투표는 12/6(일) 22:00 결승 시작과 함께 마감됐어요. 참여해 주신 '+POLL.total+'명 모두 감사합니다!'));
+ /* 정답 */
+ const ans=el('div','out');
+ ans.append(el('div','h4','정답'));
+ ans.append(el('pre',null,'아부다비 우승: 베르스타펜\n아부다비 폴: 하자르\n최종 3~6위: 러셀 > 노리스 > 해밀턴 > 르클레르\n팀 3위: 레드불'));
+ if(MY){const h=hits(MY);const n=h.filter(Boolean).length;
+  ans.append(el('div','h4','내 예측 · '+n+'/4 적중'));
+  ans.append(el('pre',null,esc(['아부다비 우승: '+nm(MY.W),'아부다비 폴: '+nm(MY.P),'최종 3~6위: '+MY.O.map(nm).join(' > '),'팀 3위: '+(TM[MY.T]?TM[MY.T][0]:MY.T)].join('\n'))));
+  ans.append(el('div','score',['우승','폴','3~6위','팀 3위'].map((x,i)=>'<span class="'+(h[i]?'hit':'')+'">'+x+' '+(h[i]?'적중':'×')+'</span>').join('')));
+ }else ans.append(el('div','vst','<b>이 기기에서 투표한 기록이 없어요.</b> 투표한 기기에서 열면 내 적중 개수가 보여요.'));
+ p.append(ans);
+ /* 요약 */
+ p.append(el('div','sec','한눈에 보는 적중률'));
+ const lk=el('div','locks');
+ [['우승 · 베르스타펜',pct(POLL.W.VER)+'%',POLL.W.VER+'명'],['폴 · 하자르','0%','아무도 못 맞힘'],['3~6위 순서 전부',pct(POLL.O['RUS-NOR-HAM-LEC'])+'%',POLL.O['RUS-NOR-HAM-LEC']+'명'],['팀 3위 · 레드불',pct(POLL.T.RBR)+'%',POLL.T.RBR+'명']]
+  .forEach(([a,b,c])=>lk.append(el('div','lk','<small>'+a+'</small><b>'+b+'</b><span>'+c+'</span>')));
+ p.append(lk);
+ p.append(el('p','note','폴 하자르를 고른 갤러가 없어서 4문항을 모두 맞힌 사람은 없어요. 가장 많이 나온 3~6위 순서(러셀 > 노리스 > 해밀턴 > 르클레르)가 그대로 정답이 됐어요.'));
+ /* 문항별 */
+ p.append(el('div','sec','문항별 갤러 예측'));
+ const rb=el('div','res');
+ rb.append(el('div','rtot','<span>참여 <b>'+POLL.total+'</b>명</span><span>'+(MY?'금색 막대는 내 선택 · ':'')+'최종 집계</span>'));
+ const lab=(k,c)=>k==='T'?TM[c][0]:nm(c);
+ const col=(k,c)=>k==='T'?tcol(c):(D[c]?tcol(D[c].t):'#bbb');
+ const myv=k=>!MY?null:k==='O3'?MY.O[0]:MY[k];
+ const rv=k=>k==='O3'?RESULT.O[0]:RESULT[k];
+ [['W','아부다비 우승',5,'정답 베르스타펜'],['P','아부다비 폴',5,'정답 하자르 · 선택 0명'],['O3','드라이버 최종 3위',3,'정답 러셀'],['T','컨스트럭터 3위',2,'정답 레드불']].forEach(([k,t,n,a])=>{
+  const top=Object.entries(POLL[k]).sort((x,y)=>y[1]-x[1]).slice(0,n);
+  const s=el('div','rp');s.append(el('h5',null,t+'<span>'+a+'</span>'));
+  top.forEach(([c,v])=>s.append(el('div','rr'+(myv(k)===c?' me':'')+(rv(k)===c?' win':''),'<span class="n"><span class="sw" style="background:'+col(k,c)+'"></span>'+esc(lab(k,c))+'</span><span class="rbar"><i style="width:'+pct(v)+'%"></i></span><span class="p">'+pct(v)+'%</span>')));
+  rb.append(s)});
+ const so=el('div','rp');so.append(el('h5',null,'3~6위 순서 TOP 5<span>네 명 순서까지 같은 표만 합산</span>'));
+ Object.entries(POLL.O).sort((x,y)=>y[1]-x[1]).forEach(([o,v])=>so.append(el('div','rr ord'+(MY&&MY.O.join('-')===o?' me':'')+(RESULT.O.join('-')===o?' win':''),'<span class="n">'+o.split('-').map(c=>esc(nm(c))).join(' › ')+'</span><span class="rbar"><i style="width:'+pct(v)+'%"></i></span><span class="p">'+pct(v)+'%</span>')));
+ rb.append(so);
+ p.append(rb);
  return p;
-}
-
-/* ---------- 예측 투표 (Cloudflare Worker) ---------- */
-const VOTE_CLOSE=RACE.ko.getTime();
-const voteOpen=()=>Date.now()<VOTE_CLOSE;
-let CID='';try{CID=localStorage.getItem('f1fin_cid')||''}catch(e){}
-if(!/^[a-z0-9]{16,40}$/.test(CID)){CID=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>(b%36).toString(36)).join('')+Date.now().toString(36);try{localStorage.setItem('f1fin_cid',CID)}catch(e){}}
-let voted=store.get('voted');
-let RES=null,resAt=0,resErr=false,showRes=false,tsToken='',tsId=null,voteBusy=false,voteMsg='',needTS=false;
-const pickObj=()=>({W:S.W,P:S.P,O:S.O.slice(),T:S.T});
-const sameAsVoted=()=>!!voted&&JSON.stringify(voted.s)===JSON.stringify(pickObj());
-async function loadRes(force){
- if(!force&&RES&&Date.now()-resAt<60000)return;
- try{const r=await fetch(VOTE_API+'/results',force?{cache:'no-store'}:{});if(r.ok){RES=await r.json();resAt=Date.now();resErr=false}else resErr=true}catch(e){resErr=true}
-}
-function refreshRes(){const r=document.getElementById('res');if(r&&view==='pick'){r.innerHTML='';r.append(resultsEl())}}
-function loadTS(){
- if(window.turnstile||document.getElementById('tsjs'))return;
- const s=document.createElement('script');s.id='tsjs';s.async=true;s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';document.head.appendChild(s);
-}
-function mountTS(){
- const box=document.getElementById('ts');if(!box||!voteOpen()||!window.__DC_EMBED)return;
- loadTS();const t0=Date.now();
- const btn=()=>document.getElementById('vbtn');
- const go=()=>{if(!window.turnstile){if(Date.now()-t0>8000){const b=btn();if(b&&!voteBusy)b.disabled=false;return}setTimeout(go,300);return}
-  try{if(tsId!==null)turnstile.remove(tsId)}catch(e){}
-  tsToken='';tsId=turnstile.render(box,{sitekey:TS_SITEKEY,appearance:'interaction-only',language:'ko',
-   callback:t=>{tsToken=t;box.classList.remove('show');const b=btn();if(b&&!voteBusy)b.disabled=false},
-   'expired-callback':()=>{tsToken='';const b=btn();if(b)b.disabled=true},
-   'error-callback':()=>{tsToken=''},
-   'before-interactive-callback':()=>box.classList.add('show'),
-   'after-interactive-callback':()=>box.classList.remove('show')})};
- go();
-}
-async function sendVote(){
- if(voteBusy||!window.__DC_EMBED||!voteOpen())return;
- voteBusy=true;voteMsg='';const b=document.getElementById('vbtn');if(b){b.disabled=true;b.textContent='투표하는 중...'}
- const ERR={captcha:'보안 확인에 실패했어요. 잠시 후 다시 눌러 주세요.',limit:'같은 네트워크에서 투표가 너무 많아요. 잠시 후 다시 시도해 주세요.',closed:'투표가 마감됐어요.',pick:'예측을 다시 확인해 주세요.',origin:'갤러리 게시물에서만 투표할 수 있어요.'};
- try{
-  const r=await fetch(VOTE_API+'/vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cid:CID,pick:pickObj(),token:tsToken})});
-  const j=await r.json().catch(()=>({}));
-  if(j.ok){voted={s:pickObj(),at:Date.now()};store.set('voted',voted);voteMsg=j.updated?'ok|투표를 수정했어요':'ok|투표했어요';showRes=true;
-   if(j.results){RES=j.results;resAt=Date.now();resErr=false}else await loadRes(true)}
-  else{voteMsg='err|'+(ERR[j.error]||'투표에 실패했어요. 잠시 후 다시 시도해 주세요.');if(j.error==='captcha'){try{turnstile.reset(tsId)}catch(e){}}}
- }catch(e){voteMsg='err|연결이 불안정해요. 잠시 후 다시 시도해 주세요.'}
- voteBusy=false;renderNext();show('pick');
-}
-function voteBox(){
- const b=el('div','vbox');
- if(!voteOpen()){b.append(el('div','vst','<b>투표가 마감됐어요.</b> 아래에서 갤러들의 예측을 확인해 보세요.'));return b}
- if(!window.__DC_EMBED){b.append(el('div','vst','<b>투표는 디시인사이드 갤러리 게시물 안에서만 할 수 있어요.</b>'));return b}
- const same=sameAsVoted();
- if(!same&&voteMsg.startsWith('ok|'))voteMsg='';
- if(!same){const ts=el('div','ts');ts.id='ts';b.append(ts);needTS=true}
- const btn=el('button','vbtn',same?'이 예측으로 투표 완료':voted?'바뀐 예측으로 다시 투표하기':'이 예측으로 투표하기');btn.type='button';btn.id='vbtn';btn.disabled=true;btn.onclick=sendVote;b.append(btn);
- const [k,m]=(voteMsg||'').split('|');
- let st,cls='vst';
- if(m){cls+=' '+k;st=k==='ok'?'<b>'+m+'</b> · 예측을 바꾸면 다시 투표해 수정할 수 있어요':esc(m)}
- else if(voted){cls+=' ok';st='<b>투표 완료</b> · '+(same?'예측을 바꾸면 다시 투표해 수정할 수 있어요':'예측이 바뀌었어요. 다시 투표하면 수정돼요')}
- else st='1인 1표 · '+dlabel(RACE.d)+' '+RACE.t+' 결승 시작 때 마감 · 그 전까지 수정 가능';
- b.append(el('div',cls,st));
- return b;
-}
-function resultsEl(){
- const w=el('div');
- const lock=(h,btn)=>{const l=el('div','lock',h);if(btn){const x=el('button',null,btn);x.type='button';x.onclick=()=>{showRes=true;refreshRes()};l.append(el('br'),x)}w.append(l);return w};
- if(!RES)return lock(resErr?'예측 현황을 불러오지 못했어요. 잠시 후 다시 열어 주세요.':'예측 현황을 불러오는 중이에요...');
- if(!RES.total)return lock('아직 투표가 없어요. 첫 번째로 예측을 남겨 보세요!');
- if(!voted&&!showRes&&voteOpen()&&!RESULT)return lock('투표하면 다른 갤러들의 예측을 볼 수 있어요.','투표 없이 결과 먼저 보기');
- const my=voted?voted.s:null,tot=RES.total;
- w.append(el('div','rtot','<span>참여 <b>'+tot.toLocaleString()+'</b>명</span><span>'+(my?'금색 막대는 내 선택 · ':'')+(voteOpen()?'실시간 집계':'최종 집계')+'</span>'));
- const lab=(k,c)=>k==='T'?(TM[c]?TM[c][0]:c):(c==='OTH'||!D[c]?'그 외':D[c].n);
- const col=(k,c)=>k==='T'?(TM[c]?TM[c][1]:'#bbb'):(D[c]?tcol(D[c].t):'#bbb');
- const myv=k=>!my?null:k==='O3'?my.O[0]:my[k];
- const rv=k=>!RESULT?null:k==='O3'?RESULT.O[0]:RESULT[k];
- [['W','아부다비 우승',4],['P','아부다비 폴',4],['O3','드라이버 최종 3위',4],['T','컨스트럭터 3위',2]].forEach(([k,t,n])=>{
-  const V=RES[k]||{};const top=Object.entries(V).sort((a,b)=>b[1]-a[1]).slice(0,n);if(!top.length)return;
-  const s=el('div','rp');s.append(el('h5',null,t));
-  top.forEach(([c,v])=>{const pct=Math.round(v/tot*1000)/10;
-   s.append(el('div','rr'+(myv(k)===c?' me':'')+(rv(k)===c?' win':''),'<span class="n"><span class="sw" style="background:'+col(k,c)+'"></span>'+esc(lab(k,c))+'</span><span class="rbar"><i style="width:'+pct+'%"></i></span><span class="p">'+pct+'%</span>'))});
-  w.append(s)});
- const O=Object.entries(RES.O||{}).sort((a,b)=>b[1]-a[1]).slice(0,3);
- if(O.length){const s=el('div','rp');s.append(el('h5',null,'3~6위 순서 TOP 3<span>네 명 순서까지 같은 표만 합산</span>'));
-  O.forEach(([o,v])=>{const pct=Math.round(v/tot*1000)/10;const L=o.split('-');
-   s.append(el('div','rr ord'+(my&&my.O.join('-')===o?' me':'')+(RESULT&&RESULT.O.join('-')===o?' win':''),'<span class="n">'+L.map(c=>esc(lab('O',c))).join(' › ')+'</span><span class="rbar"><i style="width:'+pct+'%"></i></span><span class="p">'+pct+'%</span>'))});
-  w.append(s)}
- return w;
-}
-
-/* 시뮬레이터 */
-const SIMD=['ANT','RUS','VER','NOR','PIA','HAM','LEC','HAD'];
-let SIM=store.get('sim')||Object.fromEntries(SIMD.map(c=>[c,QAT.indexOf(c)+1||11]));
-function simBox(){
- const w=el('div','q');
- w.append(el('div','qh','<b>아부다비 결과를 넣어 보세요</b><small>최종 순위가 바로 계산돼요</small>'));
- const g=el('div','sim');
- SIMD.forEach(c=>{const x=D[c];const d=el('label','sd','<span class="sw" style="background:'+tcol(x.t)+'"></span><span>'+esc(x.n)+'</span>');
-  const s=el('select');s.setAttribute('aria-label',x.n+' 아부다비 순위');
-  for(let i=1;i<=11;i++){const o=el('option',null,i<=10?i+'위 +'+PTS[i-1]:'무득점');o.value=i;if(SIM[c]===i)o.selected=true;s.append(o)}
-  s.onchange=()=>{const v=+s.value;if(v<=10){const other=SIMD.find(k=>k!==c&&SIM[k]===v);if(other)SIM[other]=SIM[c]}SIM[c]=v;store.set('sim',SIM);show('pick')};
-  d.append(s);g.append(d)});
- w.append(g);
- const bt=el('div','simbt');
- const pre=(lab,fn)=>{const b=el('button','chip',lab);b.type='button';b.onclick=()=>{fn();store.set('sim',SIM);show('pick')};bt.append(b)};
- pre('카타르 결과 그대로',()=>{SIMD.forEach(c=>SIM[c]=QAT.indexOf(c)+1||11)});
- pre('러셀 리타이어',()=>{SIM.RUS=11});
- pre('해밀턴 우승',()=>{const o=SIMD.find(c=>SIM[c]===1);if(o)SIM[o]=SIM.HAM;SIM.HAM=1});
- pre('노리스 우승',()=>{const o=SIMD.find(c=>SIM[c]===1);if(o)SIM[o]=SIM.NOR;SIM.NOR=1});
- w.append(bt);
- const fp=c=>D[c].p+(SIM[c]<=10?PTS[SIM[c]-1]:0);
- const fin=FIGHT.slice().sort((a,b)=>fp(b)-fp(a)||D[a].i-D[b].i);
- const ties=fin.some((c,i)=>i&&fp(c)===fp(fin[i-1]));
- const rb=456+fp('VER')-D.VER.p+fp('HAD')-D.HAD.p, mc=456+fp('NOR')-D.NOR.p+fp('PIA')-D.PIA.p;
- const r=el('div','simres');
- const L=el('div');L.append(el('div','h4','드라이버 최종 3~6위'));
- fin.forEach((c,i)=>L.append(el('div','r','<span>'+(i+3)+'위 <b>'+esc(D[c].n)+'</b></span><span><b>'+fp(c)+'</b><em>+'+(fp(c)-D[c].p)+'</em></span>')));
- if(ties)L.append(el('p',null,'동점이 있어요. 동점이면 우승 횟수 등 카운트백으로 순위를 가려요.'));
- const R=el('div');R.append(el('div','h4','팀 3위'));
- [['RBR',rb],['MCL',mc]].sort((a,b)=>b[1]-a[1]).forEach(([t,v],i)=>R.append(el('div','r','<span>'+(i+3)+'위 <b>'+TM[t][0]+'</b></span><span><b>'+v+'</b><em>+'+(v-456)+'</em></span>')));
- if(rb===mc)R.append(el('p',null,'동점 → 카운트백(우승 횟수 등)으로 결정'));
- r.append(L,R);w.append(r);
- if(!closed()){const f=el('button','fill','이 결과로 내 예측 채우기');f.type='button';
-  f.onclick=()=>{S.O=fin.slice();S.oTouched=true;const w1=SIMD.find(c=>SIM[c]===1);S.W=w1||'OTH';if(rb!==mc)S.T=rb>mc?'RBR':'MCL';save();show('pick');requestAnimationFrame(()=>{panel.scrollTop=0})};w.append(f)}
- return w;
 }
 
 /* ---------- 탭 3: 일정 ---------- */
 function viewSch(){
  const p=el('div','pin');
- p.append(el('p','lead','세션 시간은 모두 <b>한국시간</b>이에요. 아부다비 결승은 <b>12/6(일) 밤 10시</b>라 보기 편한 시간이에요.'));
+ p.append(el('p','lead','2026 시즌 마지막 두 라운드 일정과 결과예요. 시간은 모두 <b>한국시간</b>.'));
  ['abu','qat'].forEach(gp=>{
   p.append(el('div','sec',GP[gp]));
   const l=el('div','list');
-  SESS.filter(s=>s.gp===gp).forEach(s=>{const [sc,sl]=sstate(s);
-   l.append(el('div','row'+(sc==='end'?' end':'')+(s.race?' race':''),'<div class="tm">'+dlabel(s.d)+'<small>'+ampm(s.t)+' '+s.t+'</small></div><div class="ss">'+s.s+(s.race&&gp==='abu'?'<small>예측 마감 · 시즌 최종 레이스</small>':'')+(s.race&&gp==='qat'?'<small>우승 안토넬리 · 2위 러셀 · 3위 피아스트리</small>':'')+'</div><span class="st '+sc+'">'+sl+'</span>'))});
+  SESS.filter(s=>s.gp===gp).forEach(s=>l.append(el('div','row end'+(s.race?' race':''),'<div class="tm">'+dlabel(s.d)+'<small>'+ampm(s.t)+' '+s.t+'</small></div><div class="ss">'+s.s+(s.note?'<small>'+s.note+'</small>':'')+'</div><span class="st end">종료</span>')));
   p.append(l)});
- p.append(el('p','note','※ 카타르 결승은 현지 29일(일) 저녁, 한국시간으로는 30일(월) 새벽 1시였어요. 방송 편성에 따라 중계 시작 시각은 다를 수 있어요.'));
  return p;
 }
 
-/* ---------- 탭 4: 순위표 ---------- */
+/* ---------- 탭 4: 최종 순위 ---------- */
 let tblMode='drv';
+function mv(r0,r){const d=r0-r;return d>0?'<span class="bd2 lock">▲'+d+'</span>':d<0?'<span class="bd2 o">▼'+(-d)+'</span>':'<span style="color:#a3a8bb">–</span>'}
 function viewTbl(){
  const f=document.createDocumentFragment();
  const sb=el('div','subbar');const r=el('div','chips');
  [['drv','드라이버'],['team','컨스트럭터']].forEach(([k,l])=>{const b=el('button','chip',l);b.type='button';b.setAttribute('aria-pressed',tblMode===k);b.onclick=()=>{tblMode=k;show('tbl')};r.append(b)});
  sb.append(r);f.append(sb);
  const p=el('div','pin');const w=el('div','tblw');const tb=el('table');
+ const body=el('tbody');
  if(tblMode==='drv'){
-  tb.innerHTML='<thead><tr><th>#</th><th class="tl">드라이버</th><th>점수</th><th class="mx">최대</th><th>상태</th></tr></thead>';
-  const body=el('tbody');
-  DROWS.forEach((x,i)=>{const lock=DLOCK[i],fight=FIGHT.includes(x.c)&&!lock;
-   const st=!x.run?'<span class="bd2 o">불출전</span>':lock?'<span class="bd2 lock">'+(i+1)+'위 확정</span>':fight?'<span class="bd2 f">'+(x.c==='LEC'?'4위 도전':'3위 경쟁')+'</span>':'';
-   const tr=el('tr',(fight?'fight':'')+(!x.run?' out':''));
-   tr.innerHTML='<td class="n">'+(i+1)+'</td><td class="tl"><span class="sw" style="background:'+tcol(x.t)+'"></span><b>'+esc(x.n)+'</b><span class="tn">'+TM[x.t][0]+'</span></td><td class="pts">'+x.p+'</td><td class="mx">'+(x.p+(x.run?INFO.maxPts:0))+'</td><td>'+st+'</td>';
+  tb.innerHTML='<thead><tr><th>#</th><th class="tl">드라이버</th><th>최종</th><th>아부다비</th><th>변동</th></tr></thead>';
+  DRV.forEach(([c],i)=>{const x=D[c];const tr=el('tr',(i<3?'fight':''));
+   tr.innerHTML='<td class="n">'+(i+1)+'</td><td class="tl"><span class="sw" style="background:'+tcol(x.t)+'"></span><b>'+esc(x.n)+'</b><span class="tn">'+TM[x.t][0]+'</span></td><td class="pts">'+x.p+'</td><td>'+(x.p>x.p0?'+'+(x.p-x.p0):'–')+'</td><td>'+mv(x.r0,i+1)+'</td>';
    body.append(tr)});
-  tb.append(body);
  }else{
-  tb.innerHTML='<thead><tr><th>#</th><th class="tl">팀</th><th>점수</th><th class="mx">최대</th><th>상태</th></tr></thead>';
-  const body=el('tbody');
-  TROWS.forEach((x,i)=>{const lock=TLOCK[i],fight=x.t==='RBR'||x.t==='MCL';
-   const tr=el('tr',fight?'fight':'');
-   tr.innerHTML='<td class="n">'+(i+1)+'</td><td class="tl"><span class="sw" style="background:'+tcol(x.t)+'"></span><b>'+TM[x.t][0]+'</b></td><td class="pts">'+x.p+'</td><td class="mx">'+(x.p+43)+'</td><td>'+(lock?'<span class="bd2 lock">'+(i?(i+1)+'위 확정':'챔피언')+'</span>':fight?'<span class="bd2 f">3위 동점</span>':'')+'</td>';
+  tb.innerHTML='<thead><tr><th>#</th><th class="tl">팀</th><th>최종</th><th>아부다비</th><th>변동</th></tr></thead>';
+  TEAMS.forEach(([t,p1,p0,r0],i)=>{const tr=el('tr',(i<3?'fight':''));
+   tr.innerHTML='<td class="n">'+(i+1)+'</td><td class="tl"><span class="sw" style="background:'+tcol(t)+'"></span><b>'+TM[t][0]+'</b></td><td class="pts">'+p1+'</td><td>'+(p1>p0?'+'+(p1-p0):'–')+'</td><td>'+(t==='RBR'||t==='MCL'?'<span class="bd2 f">'+(t==='RBR'?'1점 차 3위':'1점 차 4위')+'</span>':mv(r0,i+1))+'</td>';
    body.append(tr)});
-  tb.append(body);
  }
- w.append(tb);p.append(w);
- p.append(el('p','note',tblMode==='drv'?'최대 = 아부다비에서 우승(25점)했을 때 점수. 확정은 남은 점수로 순위가 바뀔 수 없는 경우예요. 2026 시즌은 패스티스트 랩 보너스 점수가 없어요.':'최대 = 두 대가 1·2위(43점)를 했을 때 점수.'));
- p.append(el('p','note','카타르 GP 종료 기준 · F1 공식 순위'));
+ tb.append(body);w.append(tb);p.append(w);
+ p.append(el('p','note',tblMode==='drv'?'변동 = 카타르 GP 후 순위 대비. 노리스(5초 페널티 반영)가 해밀턴을 1점 차로 제치고 4위.':'레드불과 맥라렌은 카타르 후 456점 동점이었어요. 맥라렌이 재심 요청을 검토 중이라 결과가 바뀌면 이 게시물에 반영할게요.'));
+ p.append(el('p','note','2026 시즌 최종 · F1 공식 결과와 주요 매체 보도 기준'));
  f.append(p);return f;
 }
 
-/* ---------- 운영용(?ops): 게시글 본문 + 결과 입력 ---------- */
+/* ---------- 운영용(?ops): 게시글 본문 ---------- */
 function noticeText(){
- const L=['[F1 시즌 피날레] 아부다비 최종전 가이드 + 순위 예측 · 한국시간 기준','',
- '■ 확정: 드라이버 챔피언 안토넬리('+D.ANT.p+') · 2위 베르스타펜('+D.VER.p+') · 팀 챔피언 메르세데스 · 팀 2위 페라리',
- '■ 남은 싸움 ① 드라이버 3위: 러셀 '+D.RUS.p+' / 해밀턴 '+D.HAM.p+' / 노리스 '+D.NOR.p+' (르클레르 '+D.LEC.p+'는 4위까지 가능)',
- '■ 남은 싸움 ② 팀 3위: 레드불 456 = 맥라렌 456 동점','','■ 아부다비 일정'];
- SESS.filter(s=>s.gp==='abu').forEach(s=>L.push('· '+s.s+' '+dlabel(s.d)+' '+s.t));
- L.push('','■ 순위 예측 투표: 위 화면 [순위 예측] 탭에서 4문항 고르고 → 투표하기 (1인 1표, 마감 전 수정 가능)','  마감: 결승 시작 '+dlabel(RACE.d)+' '+RACE.t+' · 결과와 적중은 레이스 후 이 게시물에 업데이트해요','','※ 방송 편성에 따라 시간이 바뀔 수 있어요.');
- return L.join('\n');
+ return ['[F1 시즌 피날레] 2026 시즌 최종 결과 + 순위 예측 결과','',
+ '■ 아부다비 GP: 우승 베르스타펜 · 2위 피아스트리 · 3위 안토넬리 · 폴 하자르(생애 첫 폴)',
+ '■ 드라이버 최종: 1위 안토넬리 442 · 2위 베르스타펜 341 · 3위 러셀 294 · 4위 노리스 284 · 5위 해밀턴 283',
+ '■ 컨스트럭터 최종: 1위 메르세데스 736 · 2위 페라리 545 · 3위 레드불 485 · 4위 맥라렌 484 (노리스 5초 페널티로 1점 차 역전)','',
+ '■ 갤러 예측 '+POLL.total+'명 참여 · 정답: 우승 베르스타펜 / 폴 하자르 / 러셀>노리스>해밀턴>르클레르 / 팀 3위 레드불',
+ '  우승 적중 '+pct(POLL.W.VER)+'% · 폴 적중 0% · 3~6위 순서 적중 '+pct(POLL.O['RUS-NOR-HAM-LEC'])+'% · 팀 3위 적중 '+pct(POLL.T.RBR)+'%',
+ '  투표한 기기에서 위 화면 [예측 결과] 탭을 열면 내 적중 개수를 볼 수 있어요.','',
+ '※ 맥라렌이 재심(Right of Review) 요청을 검토 중이에요. 결과가 바뀌면 이 게시물에 반영할게요.'].join('\n');
 }
 function opsBox(){
  const b=el('div','ops','<b>운영용 · 게시글 본문 텍스트</b>');
  const t=el('textarea');t.value=noticeText();
  const msg=el('span','msg');const bt=el('div','bt');const c=el('button',null,'복사');c.type='button';
  c.onclick=async()=>{try{await navigator.clipboard.writeText(t.value);msg.textContent='복사했어요'}catch(e){t.select();msg.textContent='Ctrl+C로 복사해 주세요'}};
- bt.append(msg,c);b.append(t,bt);
- b.append(el('b',null,'운영용 · 결과 입력 (아부다비 결승 후)'));
- b.append(el('span',null,'순위 예측 탭에서 실제 결과대로 4문항을 고른 뒤 버튼을 누르고, 생성된 줄로 데이터 구간의 RESULT 줄을 바꿔 주세요. 이용자 화면에 적중 표시가 켜져요. (?ops 화면은 투표되지 않아요)'));
- const out=el('textarea');out.readOnly=true;out.style.height='60px';out.placeholder='여기에 코드가 생성됩니다';
- const bt2=el('div','bt');const g=el('button',null,'지금 예측을 결과로 → RESULT 코드 생성');g.type='button';
- g.onclick=()=>{out.value=S.W&&S.P&&S.T?'const RESULT='+JSON.stringify(pickObj())+';':'순위 예측 탭에서 4문항을 먼저 골라 주세요'};
- bt2.append(g);b.append(bt2,out);
- return b;
+ bt.append(msg,c);b.append(t,bt);return b;
 }
 
 /* ---------- 탭 전환 ---------- */
@@ -749,8 +547,6 @@ function show(v){
 }
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(t.dataset.v));
 if(window.__DC_OK){renderTop();show(/[?&]tab=pick\b/.test(location.search)?'pick':'hot')}
-let wasClosed=closed();
-setInterval(()=>{if(!window.__DC_OK)return;renderNext();if(view==='pick'&&RES&&Date.now()-resAt>60000)loadRes().then(refreshRes);const c=closed();if(c!==wasClosed||view==='sch'){wasClosed=c;if(!document.activeElement||document.activeElement.tagName!=='SELECT'&&document.activeElement.tagName!=='TEXTAREA'){const k=panel.scrollTop;panel.innerHTML='';panel.append(VIEWS[view]());panel.scrollTop=k}}},60000);
 </script>
 </body>
 </html>
