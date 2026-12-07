@@ -173,6 +173,16 @@ tr.out td{color:#a3a8bb}
 .out textarea{width:100%;height:120px;margin-top:8px;font:12.5px/1.5 var(--f);border-radius:8px;border:0;padding:8px}
 .out.miss pre{color:#c9cff0}
 .closed{background:var(--gold-bg);color:var(--gold-ink);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:800;margin-bottom:10px;word-break:keep-all}
+.dist{display:grid;gap:6px;margin:4px 0 2px}
+.dr{display:grid;grid-template-columns:40px 1fr 96px;align-items:center;gap:8px;font-size:13px}
+.dk{font-weight:900;color:var(--navy-l)}
+.dt{height:14px;background:#eceef5;border-radius:7px;overflow:hidden}
+.dt i{display:block;height:100%;background:#9aa3d6;border-radius:7px}
+.dr.best .dt i{background:#22a061}
+.dr.me .dk:after{content:" 나";font-size:10px;color:#b8860b}
+.dr.me .dt i{background:#e0b43c}
+.dv{white-space:nowrap;text-align:right;font-size:12px;color:#556}
+.dv b{font-size:13px;color:#111}
 .score{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .score span{font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;background:rgba(255,255,255,.14)}
 .score span.hit{background:#3ddc84;color:#0d3b22}
@@ -352,6 +362,7 @@ const FIGHT=['RUS','HAM','NOR','LEC'];
 /* 정답 */
 const RESULT={W:'VER',P:'HAD',O:['RUS','NOR','HAM','LEC'],T:'RBR'};
 /* 갤러 예측 최종 집계 (투표 서버, 마감 후 스냅샷) */
+const DIST=[14,43,49,16,0];/* 0~4개 적중 인원(4는 0명): index=적중수 */
 const POLL={total:122,
  W:{VER:54,ANT:48,RUS:14,LEC:2,NOR:2,HAM:1,OTH:1},
  P:{ANT:55,VER:40,RUS:18,NOR:5,LEC:2,HAM:1,OTH:1},
@@ -446,7 +457,7 @@ function viewPick(){
  ans.append(el('div','h4','정답'));
  ans.append(el('pre',null,'아부다비 우승: 베르스타펜\n아부다비 폴: 하자르\n최종 3~6위: 러셀 > 노리스 > 해밀턴 > 르클레르\n팀 3위: 레드불'));
  if(MY){const h=hits(MY);const n=h.filter(Boolean).length;
-  ans.append(el('div','h4','내 예측 · '+n+'/4 적중'));
+  ans.append(el('div','h4','내 예측 · '+n+'/4 적중'+(n<4?' · 나와 같은 '+n+'개 적중 '+DIST[n]+'명':'')));
   ans.append(el('pre',null,esc(['아부다비 우승: '+nm(MY.W),'아부다비 폴: '+nm(MY.P),'최종 3~6위: '+MY.O.map(nm).join(' > '),'팀 3위: '+(TM[MY.T]?TM[MY.T][0]:MY.T)].join('\n'))));
   ans.append(el('div','score',['우승','폴','3~6위','팀 3위'].map((x,i)=>'<span class="'+(h[i]?'hit':'')+'">'+x+' '+(h[i]?'적중':'×')+'</span>').join('')));
  }else ans.append(el('div','vst','<b>이 기기에서 투표한 기록이 없어요.</b> 투표한 기기에서 열면 내 적중 개수가 보여요.'));
@@ -458,6 +469,11 @@ function viewPick(){
   .forEach(([a,b,c])=>lk.append(el('div','lk','<small>'+a+'</small><b>'+b+'</b><span>'+c+'</span>')));
  p.append(lk);
  p.append(el('p','note','폴 하자르를 고른 갤러가 없어서 4문항을 모두 맞힌 사람은 없어요. 가장 많이 나온 3~6위 순서(러셀 > 노리스 > 해밀턴 > 르클레르)가 그대로 정답이 됐어요.'));
+ p.append(el('div','sec','적중 개수별 인원'));
+ const dm=Math.max(...DIST),ds=el('div','dist');
+ [4,3,2,1,0].forEach(k=>{const r=el('div','dr'+(k===3?' best':'')+(MY&&hits(MY).filter(Boolean).length===k?' me':''),'<span class="dk">'+k+'개</span><span class="dt"><i style="width:'+(DIST[k]?Math.max(3,DIST[k]/dm*100):0)+'%"></i></span><span class="dv"><b>'+DIST[k]+'</b>명 · '+pct(DIST[k])+'%</span>');ds.append(r)});
+ p.append(ds);
+ p.append(el('p','note','3개를 맞힌 최다 적중자는 '+DIST[3]+'명이에요. 2개 이상 맞힌 갤러가 '+(DIST[2]+DIST[3])+'명('+pct(DIST[2]+DIST[3])+'%)이에요.'));
  /* 문항별 */
  p.append(el('div','sec','문항별 갤러 예측'));
  const rb=el('div','res');
@@ -525,6 +541,7 @@ function noticeText(){
  '■ 컨스트럭터 최종: 1위 메르세데스 736 · 2위 페라리 545 · 3위 레드불 485 · 4위 맥라렌 484 (노리스 5초 페널티로 1점 차 역전)','',
  '■ 갤러 예측 '+POLL.total+'명 참여 · 정답: 우승 베르스타펜 / 폴 하자르 / 러셀>노리스>해밀턴>르클레르 / 팀 3위 레드불',
  '  우승 적중 '+pct(POLL.W.VER)+'% · 폴 적중 0% · 3~6위 순서 적중 '+pct(POLL.O['RUS-NOR-HAM-LEC'])+'% · 팀 3위 적중 '+pct(POLL.T.RBR)+'%',
+ '  적중 개수별: 3개 '+DIST[3]+'명 · 2개 '+DIST[2]+'명 · 1개 '+DIST[1]+'명 · 0개 '+DIST[0]+'명 (4개 적중 없음)',
  '  투표한 기기에서 위 화면 [예측 결과] 탭을 열면 내 적중 개수를 볼 수 있어요.','',
  '※ 맥라렌이 재심(Right of Review) 요청을 검토 중이에요. 결과가 바뀌면 이 게시물에 반영할게요.'].join('\n');
 }
