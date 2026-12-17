@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>F1 2027 시즌 가이드</title>
+<style>
+/* 갤러리 게시글 iframe 전용: 프레임 안에서만 스크롤, 외부 링크·외부 리소스·모달 없음 */
+:root{--navy:#29367c;--navy-l:#3b4890;--gold:#f2b632;--gold-bg:#fff4d9;--gold-ink:#8a5a00;--ink:#1d2133;--sub:#646a82;--line:#e3e6ef;--bg:#f5f6fa;--card:#fff;--soft:#f8f9fc;--red:#d6402f;--redbg:#fdeeec;--live:#16794a;--livebg:#e5f5ec;--lock:#2f6fd6;--lockbg:#e8f0fd;
+--f:"Pretendard","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--f);background:var(--card);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:1px;border-radius:6px}
+button:disabled{cursor:default}
+.app{height:100%;min-height:460px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+
+/* 상단 */
+.top{background:linear-gradient(115deg,#141b4d,#29367c 60%,#3b4890);color:#fff;padding:12px 16px 0;flex:none;position:relative;overflow:hidden}
+.top:before{content:"";position:absolute;right:-10px;top:0;width:150px;height:100%;opacity:.09;background:conic-gradient(#fff 25%,transparent 0 50%,#fff 0 75%,transparent 0) 0 0/22px 22px;transform:skewX(-14deg)}
+.t1{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:relative}
+.t1 h1{font-size:19px;letter-spacing:-.4px;font-weight:900;display:flex;align-items:center;gap:8px}
+.t1 h1 em{font-style:normal;color:var(--gold)}
+.t1 h1 img{width:30px;height:30px}
+.rng{font-size:12.5px;font-weight:700;color:#d4d9f5;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);padding:2px 9px;border-radius:999px;font-variant-numeric:tabular-nums}
+.t1 .sp{flex:1}
+.stat{display:flex;gap:12px;font-size:12px;color:#c9cff0;font-weight:700}
+.stat b{color:#fff;font-size:14px;font-variant-numeric:tabular-nums}
+.next{margin-top:9px;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.2);border-radius:9px;padding:7px 10px;font-size:13px;min-width:0;position:relative}
+.next .k{flex:none;font-size:11px;font-weight:900;letter-spacing:.5px;color:#1d2133;background:var(--gold);padding:1px 7px;border-radius:5px}
+.next .k.lv{background:#3ddc84}
+.next .m{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.next .cd{margin-left:auto;flex:none;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:2px;margin-top:10px;position:relative}
+.tab{flex:1;padding:9px 4px 10px;font-weight:800;font-size:14px;color:#c3c9ee;border-radius:9px 9px 0 0;white-space:nowrap}
+.tab .dot[hidden]{display:none}
+.tab .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-left:4px;vertical-align:2px}
+.tab[aria-selected="true"]{background:var(--bg);color:var(--navy)}
+
+/* 본문 */
+.panel{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;-webkit-overflow-scrolling:touch}
+.pin{padding:12px 14px 18px}
+.subbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 14px 8px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:7px}
+.chips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;flex-wrap:wrap}
+.subbar .chips{flex-wrap:nowrap}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:800;color:var(--sub)}
+.chip i{width:7px;height:7px;border-radius:50%}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip[aria-pressed="true"] i{box-shadow:0 0 0 2px #fff}
+.lead{font-size:13px;color:var(--sub);margin:0 2px 10px;word-break:keep-all}
+.lead b{color:var(--ink)}
+.sec{margin:18px 2px 8px;font-size:13px;font-weight:900;color:var(--ink);display:flex;align-items:center;gap:8px}
+.sec:after{content:"";flex:1;height:1px;background:var(--line)}
+.sec:first-child{margin-top:2px}
+.h4{font-size:11px;letter-spacing:1px;font-weight:900;color:var(--navy-l)}
+
+/* 카드 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:10px}
+.mc{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.mc.red{border-top-color:var(--red)}
+.mc .hd{padding:11px 13px 8px;display:flex;flex-direction:column;gap:3px}
+.mc .meta{font-size:12px;font-weight:800;color:var(--sub)}
+.mc .tt{font-size:17px;font-weight:900;letter-spacing:-.3px;word-break:keep-all;line-height:1.3}
+.mc .bd{padding:0 13px 12px;display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+ul.pts{list-style:none;display:flex;flex-direction:column;gap:4px}
+ul.pts li{padding-left:13px;position:relative;word-break:keep-all}
+ul.pts li:before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+ul.pts b{color:var(--ink)}
+.cmt{margin-top:auto;border-top:1px dashed var(--line);background:var(--soft);padding:8px 13px;font-size:12.5px;color:var(--sub);display:flex;gap:6px;align-items:baseline;word-break:keep-all}
+.cmt b{color:var(--navy);flex:none}
+.cmt button{margin-left:auto;flex:none;font-weight:900;color:var(--navy);text-decoration:underline;text-underline-offset:2px}
+
+/* 막대 */
+.bars{display:flex;flex-direction:column;gap:6px}
+.bar{display:grid;grid-template-columns:78px 1fr 70px;gap:8px;align-items:center;font-size:13px}
+.bar .nm{font-weight:800;white-space:nowrap}
+.bar .tr{height:10px;background:#eef0f6;border-radius:99px;overflow:hidden}
+.bar .tr span{display:block;height:100%;border-radius:99px}
+.bar .v{text-align:right;font-weight:900;font-variant-numeric:tabular-nums}
+.bar .gap{margin-left:4px;font-size:11px;color:var(--sub);font-weight:700}
+
+/* 확정 */
+.locks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.lk{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--lock);border-radius:10px;padding:8px 11px}
+.lk small{display:block;font-size:11.5px;color:var(--sub);font-weight:800}
+.lk b{font-size:15px;font-weight:900}
+.lk span{font-size:12px;color:var(--sub);margin-left:4px;font-variant-numeric:tabular-nums}
+
+/* CTA */
+.cta{display:flex;align-items:center;gap:12px;background:linear-gradient(110deg,#1c2560,#3b4890);color:#fff;border-radius:12px;padding:12px 14px;margin-top:10px;text-align:left;width:100%}
+.cta img{width:46px;height:46px;flex:none}
+.cta b{display:block;font-size:15.5px;font-weight:900}
+.cta b em{font-style:normal;color:var(--gold)}
+.cta small{font-size:12.5px;color:#d4d9f5;word-break:keep-all}
+.cta .go{margin-left:auto;flex:none;background:var(--gold);color:#1d2133;font-weight:900;font-size:13px;padding:6px 12px;border-radius:999px}
+
+/* 6가지 */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;word-break:keep-all}
+.fact b{display:block;font-size:14px;margin-bottom:2px}
+.fact b i{font-style:normal;color:var(--gold-ink);margin-right:4px}
+.fact small{color:var(--sub);font-size:11.5px}
+
+/* 일정 */
+.list{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.row{display:grid;grid-template-columns:86px 1fr auto;gap:10px;align-items:center;padding:9px 12px;border-top:1px solid var(--line)}
+.list>.row:first-child{border-top:0}
+.row.end{opacity:.55}
+.row.race{box-shadow:inset 3px 0 0 var(--gold)}
+.row .tm{font-variant-numeric:tabular-nums;font-weight:900;font-size:14px;line-height:1.2}
+.row .tm small{display:block;font-size:11px;color:var(--sub);font-weight:700}
+.row .ss{font-weight:800;font-size:14px}
+.row .ss small{display:block;font-size:12px;color:var(--sub);font-weight:600}
+.st{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.st.pre{background:#eef0f6;color:var(--sub)}
+.st.live{background:var(--livebg);color:var(--live)}
+.st.end{color:var(--sub);border:1px solid var(--line)}
+.note{font-size:12px;color:var(--sub);margin:7px 2px 0;word-break:keep-all}
+
+/* 표 */
+.tblw{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 6px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font-size:11.5px;color:var(--sub);font-weight:800;background:var(--soft)}
+td.tl,th.tl{text-align:left;padding-left:10px}
+td.n{color:var(--sub);font-weight:700;width:30px}
+td.pts{font-weight:900}
+td .tn{font-size:11.5px;color:var(--sub);font-weight:700;margin-left:5px}
+td .sw{display:inline-block;width:3px;height:13px;border-radius:2px;margin-right:6px;vertical-align:-2px}
+tr.fight td{background:#fffbf0}
+tr.out td{color:#a3a8bb}
+.bd2{font-size:11px;font-weight:800;padding:1px 6px;border-radius:5px;white-space:nowrap}
+.bd2.lock{background:var(--lockbg);color:var(--lock)}
+.bd2.f{background:var(--gold-bg);color:var(--gold-ink)}
+.bd2.o{background:#eef0f6;color:var(--sub)}
+
+/* 예측 */
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px 12px;margin-bottom:10px}
+.q .qh{display:flex;align-items:baseline;gap:2px 8px;margin-bottom:8px;flex-wrap:wrap}
+.q .qh b{font-size:15px;font-weight:900;white-space:nowrap}
+.q .qh b i{font-style:normal;color:var(--gold-ink);margin-right:5px}
+.q .qh small{font-size:12px;color:var(--sub);font-weight:700}
+.q .qh .ok{margin-left:auto;white-space:nowrap;font-size:11px;font-weight:900;color:var(--live)}
+.ord{display:flex;flex-direction:column;gap:5px}
+.oi{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:6px 8px;background:var(--soft)}
+.oi .p{font-weight:900;font-size:15px;color:var(--navy);text-align:center}
+.oi .d{font-weight:800}
+.oi .d small{font-size:12px;color:var(--sub);font-weight:700;margin-left:5px;font-variant-numeric:tabular-nums}
+.oi .mv{display:flex;gap:4px}
+.oi .mv button{width:30px;height:28px;border:1px solid var(--line);background:var(--card);border-radius:7px;font-weight:900;color:var(--navy)}
+.oi .mv button:disabled{opacity:.3}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.big{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:10px;text-align:center;font-weight:900;font-size:15px}
+.big small{display:block;font-size:12px;color:var(--sub);font-weight:700}
+.big[aria-pressed="true"]{border-color:var(--navy);background:#eef1fb}
+.warn{margin-top:8px;background:var(--redbg);color:var(--red);font-size:12.5px;font-weight:700;border-radius:8px;padding:7px 10px;word-break:keep-all}
+.hint{margin-top:8px;background:var(--soft);border:1px dashed var(--line);color:var(--sub);font-size:12.5px;border-radius:8px;padding:7px 10px;word-break:keep-all}
+.hint b{color:var(--ink)}
+.out{background:#1c2560;color:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.out .h4{color:var(--gold)}
+.out pre{font:13px/1.6 var(--f);white-space:pre-wrap;word-break:keep-all;margin:6px 0 10px}
+.out .code{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#c9cff0}
+.out .bt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.out .bt button{background:var(--gold);color:#1d2133;font-weight:900;font-size:13px;padding:6px 14px;border-radius:999px}
+.out .bt button.g{background:rgba(255,255,255,.14);color:#fff}
+.out .bt span{font-size:12px;color:#d4d9f5;font-weight:700}
+.out textarea{width:100%;height:120px;margin-top:8px;font:12.5px/1.5 var(--f);border-radius:8px;border:0;padding:8px}
+.out.miss pre{color:#c9cff0}
+.closed{background:var(--gold-bg);color:var(--gold-ink);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:800;margin-bottom:10px;word-break:keep-all}
+.dist{display:grid;gap:6px;margin:4px 0 2px}
+.dr{display:grid;grid-template-columns:40px 1fr 96px;align-items:center;gap:8px;font-size:13px}
+.dk{font-weight:900;color:var(--navy-l)}
+.dt{height:14px;background:#eceef5;border-radius:7px;overflow:hidden}
+.dt i{display:block;height:100%;background:#9aa3d6;border-radius:7px}
+.dr.best .dt i{background:#22a061}
+.dr.me .dk:after{content:" 나";font-size:10px;color:#b8860b}
+.dr.me .dt i{background:#e0b43c}
+.dv{white-space:nowrap;text-align:right;font-size:12px;color:#556}
+.dv b{font-size:13px;color:#111}
+.score{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.score span{font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;background:rgba(255,255,255,.14)}
+.score span.hit{background:#3ddc84;color:#0d3b22}
+
+/* 시뮬레이터 */
+.sim{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+@media (max-width:900px){.sim{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sd{display:flex;align-items:center;gap:6px;min-width:0;border:1px solid var(--line);border-radius:9px;padding:5px 8px;background:var(--soft)}
+.sd .sw{width:3px;height:22px;border-radius:2px;flex:none}
+.sd span{font-weight:800;font-size:13px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sd select{flex:none;width:94px;max-width:100%;border:1px solid var(--line);border-radius:7px;padding:3px 2px;background:var(--card);font-weight:800;font-size:13px}
+.simbt{display:flex;gap:6px;margin:8px 0 2px;flex-wrap:wrap}
+.simres{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin-top:8px}
+.simres>div{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.simres .r{display:flex;justify-content:space-between;font-size:13px;padding:2px 0;font-variant-numeric:tabular-nums}
+.simres .r b{font-weight:900}
+.simres .r em{font-style:normal;color:var(--sub);font-size:12px;margin-left:4px}
+.simres p{font-size:12px;color:var(--sub);margin-top:4px;word-break:keep-all}
+.fill{margin-top:8px;width:100%;border:1px solid var(--navy);color:var(--navy);background:var(--card);border-radius:999px;padding:7px;font-weight:900;font-size:13px}
+.poll .pr{display:grid;grid-template-columns:70px 1fr 40px;gap:8px;align-items:center;font-size:12.5px;margin-top:4px}
+.poll .pr .tr{height:8px;background:#eef0f6;border-radius:99px;overflow:hidden}
+.poll .pr .tr span{display:block;height:100%;background:var(--navy-l)}
+.poll .pr b{text-align:right;font-variant-numeric:tabular-nums}
+
+/* 하단 */
+.ft{flex:none;background:var(--card);border-top:1px solid var(--line);padding:8px 14px;font-size:12px;color:var(--sub);display:flex;align-items:center;gap:10px}
+.ft .msg{min-width:0;word-break:keep-all}
+.ft .msg b{color:var(--navy)}
+.ft .asof{margin-left:auto;flex:none;font-variant-numeric:tabular-nums}
+
+/* 운영용(?ops) */
+.ops{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px;display:flex;flex-direction:column;gap:8px;font-size:12.5px}
+.ops textarea{width:100%;height:200px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--soft);color:var(--ink)}
+.ops .bt{display:flex;gap:6px;justify-content:flex-end;align-items:center}
+.ops button{border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:800}
+.ops .msg{font-size:12px;color:var(--live);font-weight:700}
+.ops pre{white-space:pre-wrap;background:var(--soft);border-radius:8px;padding:8px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace}
+
+/* 투표 */
+.vbox{margin-top:4px;border-top:1px dashed rgba(255,255,255,.25);padding-top:10px}
+.vbox .ts{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+.vbox .ts.show{position:static;width:auto;height:auto;opacity:1;pointer-events:auto;margin-bottom:8px;display:flex;justify-content:center}
+.vbtn{width:100%;background:var(--gold);color:#1d2133;font-weight:900;font-size:14.5px;padding:10px;border-radius:10px}
+.vbtn:disabled{opacity:.55}
+.vst{font-size:12.5px;color:#d4d9f5;margin-top:7px;text-align:center;word-break:keep-all}
+.vst b{color:#fff}
+.vst.ok b{color:#3ddc84}
+.vst.err{color:#ffb4a8}
+.sub2{margin-top:10px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.18);display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:#c9cff0}
+.sub2 button{background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px}
+.res{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:10px}
+.res .lock{padding:16px;text-align:center;font-size:13px;color:var(--sub);line-height:1.6;word-break:keep-all}
+.res .lock button{margin-top:6px;font-size:12.5px;font-weight:800;color:var(--lock)}
+.rtot{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--sub);gap:8px}
+.rtot b{color:var(--navy);font-size:15px}
+.rp{padding:9px 12px;border-bottom:1px solid var(--line)}
+.rp:last-child{border-bottom:0}
+.rp h5{font-size:13px;margin-bottom:4px;display:flex;justify-content:space-between}
+.rp h5 span{font-size:11px;color:var(--sub);font-weight:700}
+.rr{display:grid;grid-template-columns:118px 1fr 44px;align-items:center;gap:8px;font-size:12.5px;margin-top:3px}
+.rr .n{display:flex;align-items:center;gap:5px;font-weight:800;white-space:nowrap;overflow:hidden}
+.rr .n .sw{width:3px;height:12px;border-radius:2px;flex:none}
+.rr .rbar{height:9px;background:#eef0f6;border-radius:5px;overflow:hidden}
+.rr .rbar i{display:block;height:100%;background:#a9bde6;border-radius:5px}
+.rr.me .rbar i{background:var(--gold)}
+.rr.win .n:after{content:"적중";font-size:10px;background:#22a061;color:#fff;border-radius:4px;padding:0 4px;margin-left:2px}
+.rr .p{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.rr.ord{grid-template-columns:1fr 70px 44px}
+.rr.ord .n{font-size:12px;white-space:normal;overflow:visible;flex-wrap:wrap;line-height:1.35}
+@media (max-width:420px){.rr.ord{grid-template-columns:1fr 56px 40px}}
+
+/* 갤러리 밖 차단 화면 */
+.gate{display:none;height:100%;min-height:300px;align-items:center;justify-content:center;padding:20px;background:var(--bg)}
+.blocked .app{display:none}
+.blocked .gate{display:flex}
+.gate .in{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 22px;max-width:420px;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.gate img{width:64px;height:64px}
+.gate b{font-size:17px;letter-spacing:-.3px}
+.gate p{font-size:13.5px;color:var(--sub);word-break:keep-all}
+.gate a{margin-top:8px;display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:9px 18px;border-radius:999px}
+.gate a[href=""]{display:none}
+
+@media (max-width:640px){
+ .rr{grid-template-columns:96px 1fr 42px}
+ .top{padding:10px 12px 0}
+ .t1{flex-wrap:nowrap;gap:8px}.t1 h1{font-size:16px;white-space:nowrap;gap:6px}.t1 h1 img{width:24px;height:24px}.rng{font-size:11px;padding:1px 7px;white-space:nowrap}.next{font-size:12.5px;margin-top:8px}
+ .stat{display:none}
+ .tab{font-size:13px;padding:8px 2px 9px}
+ .pin{padding:10px 10px 16px}.subbar{padding:8px 10px 7px}
+ .cards,.facts{grid-template-columns:1fr}
+ .simres{grid-template-columns:1fr}
+ .sd{flex-wrap:wrap;row-gap:4px}.sd select{width:100%}
+ .row{grid-template-columns:72px 1fr auto;gap:8px;padding:9px 10px}
+ .ft .asof{display:none}
+ th.mx,td.mx{display:none}
+ .cta small{display:none}
+ .q .qh small{order:3;flex-basis:100%}
+}
+@media (max-width:360px){.rng{display:none}}
+.bd2.spr{background:#fdeeec;color:var(--red);margin-left:4px}
+.bd2.new{background:var(--livebg);color:var(--live);margin-left:4px}
+.row .ss .bd2{vertical-align:1px}
+.ptg{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.ptg.s8{grid-template-columns:repeat(8,1fr)}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:9px;text-align:center;padding:6px 2px}
+.pc small{display:block;font-size:11px;color:var(--sub);font-weight:800}
+.pc b{font-size:17px;font-weight:900;font-variant-numeric:tabular-nums}
+.pc.pod{border-color:var(--gold);background:var(--gold-bg)}
+.flow{display:flex;gap:8px;align-items:center;font-weight:700}
+.flow span{flex:none;width:24px;height:24px;border-radius:6px;background:var(--navy);color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center}
+.sprl{display:flex;flex-wrap:wrap;gap:6px}
+.sp1{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:800}
+.sp1 b{color:var(--red);margin-right:5px;font-size:12px}
+@media (max-width:640px){.ptg{grid-template-columns:repeat(5,1fr)}.ptg.s8{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="gate"><div class="in"><img class="mimg" alt=""><b>이 정보는 디시인사이드 갤러리에서만 볼 수 있어요</b><p>F1 2027 시즌 일정과 2026 최종 순위는 갤러리 게시물에서 볼 수 있어요.</p><a id="gateLink" href="" target="_blank" rel="noopener">갤러리에서 보기</a></div></div>
+<div class="app">
+ <div class="top">
+  <div class="t1">
+   <h1><img class="mimg" alt="">F1 <em>2027 시즌</em></h1>
+   <span class="rng" id="rng"></span>
+   <span class="sp"></span>
+   <div class="stat" id="stat"></div>
+  </div>
+  <div class="next" id="next"></div>
+  <div class="tabs" role="tablist" aria-label="보기 선택">
+   <button class="tab" role="tab" data-v="hot" type="button">한눈에</button>
+   <button class="tab" role="tab" data-v="sch" type="button">2027 일정</button>
+   <button class="tab" role="tab" data-v="fmt" type="button">진행방식</button>
+   <button class="tab" role="tab" data-v="tbl" type="button">2026 순위</button>
+  </div>
+ </div>
+ <div class="panel" id="panel" role="tabpanel"></div>
+ <div class="ft"><span class="msg"><b>F1 2027 시즌 가이드</b> · 일정 변경·시간표 발표 시 이 게시물에 반영돼요</span><span class="asof" id="asof"></span></div>
+</div>
+
+
+<script>
+/* 디시인사이드 게시글 iframe 안에서만 표시. 그 외(주소 직접 접속, 다른 사이트 iframe)는 갤러리 안내 화면 */
+(function(){
+ var OK=/(^|\.)dcinside\.com$/i;
+ function host(u){try{return new URL(u).hostname}catch(e){return ''}}
+ var local=location.protocol==='file:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+ var ops=/[?&]ops\b/.test(location.search);
+ var ok=false;
+ if(local||ops)ok=true;
+ else{var framed=false;try{framed=window.top!==window.self}catch(e){framed=true}
+  if(framed){var ao=location.ancestorOrigins;
+   if(ao&&ao.length){ok=true;for(var i=0;i<ao.length;i++){if(!OK.test(host(ao[i])))ok=false}}
+   else ok=OK.test(host(document.referrer))}}
+ window.__DC_OK=ok;
+ if(!ok)document.documentElement.classList.add('blocked');
+})();
+const MANDU='data:image/webp;base64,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';
+document.querySelectorAll('.mimg').forEach(i=>i.src=MANDU);
+/* 차단 화면 버튼: iframe 주소의 ?g=갤러리ID&no=글번호 (마이너 갤러리는 &t=m) 로 연결 */
+(function(){try{var q=new URLSearchParams(location.search.replace(/&(amp;)+/g,'&')),g=q.get('g')||'',n=q.get('no')||'',a=document.getElementById('gateLink');
+ if(!a||!/^[A-Za-z0-9_]{1,40}$/.test(g))return;
+ var b='https://gall.dcinside.com/'+(q.get('t')==='m'?'mgallery/':'')+'board/';
+ if(/^\d{1,12}$/.test(n)){a.href=b+'view/?id='+g+'&no='+n;a.textContent='게시글에서 보기'}else a.href=b+'lists/?id='+g}catch(e){}})();
+
+
+/*F1-DATA-START*/
+/* 기준: F1 공식 2027 캘린더(세계모터스포츠평의회 승인), 2026 시즌 최종 결과. 날짜는 현지 기준 */
+const INFO={asof:'2026년 12월 17일(목)'};
+const TEST={name:'프리시즌 테스트',place:'바레인 사키르',a:'2027-02-24',b:'2027-02-27'};
+/* [라운드, 국가/GP, 서킷(도시), 시작일, 종료일(결승일), 플래그] 플래그: s=스프린트, n=복귀, m=중동 정세 변수 */
+const CAL=[
+ [1,'바레인','사키르','2027-03-12','2027-03-14','sm'],
+ [2,'사우디아라비아','제다','2027-03-19','2027-03-21','m'],
+ [3,'호주','멜버른','2027-04-02','2027-04-04','s'],
+ [4,'일본','스즈카','2027-04-09','2027-04-11','s'],
+ [5,'중국','상하이','2027-04-16','2027-04-18',''],
+ [6,'마이애미','마이애미','2027-04-30','2027-05-02',''],
+ [7,'캐나다','몬트리올','2027-05-21','2027-05-23','s'],
+ [8,'모나코','몬테카를로','2027-06-04','2027-06-06','s'],
+ [9,'포르투갈','포르티망','2027-06-18','2027-06-20','n'],
+ [10,'영국','실버스톤','2027-07-02','2027-07-04','s'],
+ [11,'오스트리아','슈필베르크','2027-07-09','2027-07-11',''],
+ [12,'벨기에','스파','2027-07-23','2027-07-25',''],
+ [13,'헝가리','부다페스트','2027-07-30','2027-08-01',''],
+ [14,'이탈리아','몬차','2027-09-03','2027-09-05','s'],
+ [15,'스페인','마드리드','2027-09-10','2027-09-12',''],
+ [16,'아제르바이잔','바쿠','2027-09-24','2027-09-26',''],
+ [17,'튀르키예','이스탄불','2027-10-01','2027-10-03','n'],
+ [18,'싱가포르','마리나 베이','2027-10-08','2027-10-10',''],
+ [19,'미국','오스틴','2027-10-22','2027-10-24',''],
+ [20,'멕시코','멕시코시티','2027-10-29','2027-10-31',''],
+ [21,'브라질','상파울루','2027-11-05','2027-11-07','s'],
+ [22,'라스베이거스','라스베이거스','2027-11-18','2027-11-20',''],
+ [23,'카타르','루사일','2027-12-03','2027-12-05','s'],
+ [24,'아부다비','야스 마리나','2027-12-10','2027-12-12','s']
+];
+const TM={MER:['메르세데스','#00a19c'],FER:['페라리','#e8002d'],RBR:['레드불','#3671c6'],MCL:['맥라렌','#ff8000'],RB:['레이싱 불스','#6c98ff'],ALP:['알핀','#0093cc'],HAA:['하스','#8f959e'],AUD:['아우디','#b4202b'],WIL:['윌리엄스','#1868db'],AST:['애스턴 마틴','#229971'],CAD:['캐딜락','#5f6368']};
+/* 2026 드라이버 최종 순위 [이름, 팀, 점수] (F1 공식) */
+const DRV=[
+ ['안토넬리','MER',442],['베르스타펜','RBR',341],['러셀','MER',294],['노리스','MCL',284],['해밀턴','FER',283],
+ ['르클레르','FER',262],['피아스트리','MCL',200],['하자르','RBR',130],['로슨','RB',91],['가슬리','ALP',54],
+ ['린드블라드','RB',38],['콜라핀토','ALP',35],['베어먼','HAA',24],['보르톨레토','AUD',15],['휠켄베르크','AUD',14],
+ ['사인츠','WIL',11],['오콘','HAA',7],['알론소','AST',7],['알본','WIL',5],['쓰노다','RB',1],
+ ['히라카와','HAA',1],['스트롤','AST',0],['보타스','CAD',0],['페레스','CAD',0],['카마라','HAA',0]
+];
+/* 2026 컨스트럭터 최종 순위 [팀, 점수] */
+const TEAMS=[['MER',736],['FER',545],['RBR',485],['MCL',484],['RB',116],['ALP',89],['HAA',32],['AUD',29],['WIL',16],['AST',7],['CAD',0]];
+/*F1-DATA-END*/
+
+/* ---------- 공통 ---------- */
+const $=s=>document.querySelector(s);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const DOW=['일','월','화','수','목','금','토'];
+const tcol=t=>TM[t][1];
+const dt=d=>new Date(d+'T12:00:00+09:00');
+const md=d=>{const x=dt(d);return (x.getMonth()+1)+'/'+x.getDate()};
+const mdw=d=>{const x=dt(d);return md(d)+'('+DOW[x.getDay()]+')'};
+const rng=(a,b)=>{const x=dt(a),y=dt(b);return x.getMonth()===y.getMonth()?(x.getMonth()+1)+'/'+x.getDate()+'~'+y.getDate():md(a)+'~'+md(b)};
+/* 오늘(한국 날짜) 기준 일수 차이 */
+const todayKST=()=>{const n=new Date(Date.now()+9*3600e3);return new Date(n.toISOString().slice(0,10)+'T12:00:00+09:00')};
+const dday=d=>Math.round((dt(d)-todayKST())/864e5);
+const panel=$('#panel');
+const sw=c=>'<span style="display:inline-block;width:3px;height:13px;border-radius:2px;margin-right:6px;vertical-align:-2px;background:'+c+'"></span>';
+const SPR=CAL.filter(r=>r[5].includes('s'));
+/* 다음 일정: 테스트 → 각 라운드(결승일 지나면 다음 라운드) */
+function nextEv(){
+ if(dday(TEST.b)>=0)return {k:'테스트',m:'프리시즌 테스트 · 바레인 · '+rng(TEST.a,TEST.b),d:dday(TEST.a)};
+ const r=CAL.find(r=>dday(r[4])>=0);
+ return r?{k:'R'+r[0],m:r[1]+' GP · '+r[2]+' · '+rng(r[3],r[4]),d:dday(r[3]),r:r[0]}:null;
+}
+const ddTxt=d=>d>0?'D-'+d:d===0?'D-DAY':'진행 중';
+const badges=f=>(f.includes('s')?'<span class="bd2 spr">스프린트</span>':'')+(f.includes('n')?'<span class="bd2 new">복귀</span>':'')+(f.includes('m')?'<span class="bd2 o">*</span>':'');
+
+/* ---------- 상단 ---------- */
+function renderTop(){
+ $('#rng').textContent='24라운드 · 스프린트 10회';
+ $('#stat').innerHTML='<span>개막 <b>3/14</b> 바레인</span><span>최종전 <b>12/12</b> 아부다비</span>';
+ $('#asof').textContent='정리 '+INFO.asof;
+ const n=nextEv();
+ $('#next').innerHTML=n?'<span class="k">'+n.k+'</span><span class="m">'+n.m+'</span><span class="cd">'+ddTxt(n.d)+'</span>':'<span class="k">시즌 종료</span><span class="m">2027 시즌이 끝났어요</span>';
+}
+
+/* ---------- 탭 1: 한눈에 ---------- */
+function viewHot(){
+ const p=el('div','pin');
+ p.append(el('p','lead','<b>2027 F1 캘린더가 확정됐어요.</b> 3월 바레인에서 개막해 12월 아부다비까지 <b>24라운드</b>, 스프린트는 <b>10회</b>로 늘었어요.'));
+ const lk=el('div','locks');
+ [['프리시즌 테스트','2/24~27','바레인'],['개막전','3/14','R1 바레인'],['최종전','12/12','R24 아부다비'],['스프린트','10회','2026년 6회']]
+  .forEach(([a,b,c])=>lk.append(el('div','lk','<small>'+a+'</small><b>'+b+'</b><span>'+c+'</span>')));
+ p.append(lk);
+ p.append(el('div','sec','2027 시즌 달라지는 점'));
+ const f=el('div','facts');
+ [['포르투갈·튀르키예 복귀','포르티망(6월, R9)은 2021년 이후 처음, 이스탄불 파크(10월, R17)는 새 5년 계약으로 돌아와요.'],
+  ['네덜란드·바르셀로나 빠짐','잔드보르트는 2026년이 마지막이었고, 바르셀로나는 2028년부터 스파와 격년으로 번갈아 열려요. 스페인 GP는 마드리드에서 열려요.'],
+  ['스프린트 6회 → 10회','모나코가 처음으로 스프린트를 열고 호주·일본·바레인·아부다비도 첫 스프린트 주말이에요.'],
+  ['개막전은 다시 바레인','최근 두 시즌 개막전이던 멜버른은 R3로 이동. 바레인·사우디 두 경기는 중동 정세에 따라 바뀔 수 있다는 단서가 붙었어요.']]
+  .forEach(([a,b],i)=>f.append(el('div','fact','<b><i>'+(i+1)+'</i>'+a+'</b>'+b)));
+ p.append(f);
+ const cta=el('button','cta');cta.type='button';
+ cta.innerHTML='<img alt="" src="'+MANDU+'"><span><b>2027 전체 일정 <em>24라운드</em></b><small>스프린트·복귀 서킷 표시, 월별로 정리했어요</small></span><span class="go">일정 보기</span>';
+ cta.onclick=()=>show('sch');p.append(cta);
+ p.append(el('div','sec','2026 시즌 챔피언'));
+ const lk2=el('div','locks');
+ [['드라이버 챔피언','안토넬리','442점'],['드라이버 2위','베르스타펜','341점'],['드라이버 3위','러셀','294점'],['컨스트럭터 챔피언','메르세데스','736점'],['컨스트럭터 2위','페라리','545점'],['컨스트럭터 3위','레드불','485점']]
+  .forEach(([a,b,c])=>lk2.append(el('div','lk','<small>'+a+'</small><b>'+b+'</b><span>'+c+'</span>')));
+ p.append(lk2);
+ p.append(el('p','note','전체 순위는 [2026 순위] 탭에서 볼 수 있어요.'));
+ return p;
+}
+
+/* ---------- 탭 2: 2027 일정 ---------- */
+let schMode='all';
+function viewSch(){
+ const fr=document.createDocumentFragment();
+ const sb=el('div','subbar');const r=el('div','chips');
+ [['all','전체 24'],['spr','스프린트 10'],['new','복귀 2']].forEach(([k,l])=>{const b=el('button','chip',l);b.type='button';b.setAttribute('aria-pressed',schMode===k);b.onclick=()=>{schMode=k;show('sch')};r.append(b)});
+ sb.append(r);fr.append(sb);
+ const p=el('div','pin');
+ p.append(el('p','lead','날짜는 <b>현지 기준</b> 금~일 레이스 주말이에요. 한국시간 세션 시간표는 F1이 발표하면 반영할게요.'));
+ const nx=nextEv();
+ if(schMode==='all'){
+  p.append(el('div','sec','프리시즌'));
+  const l0=el('div','list');
+  l0.append(el('div','row'+(dday(TEST.b)<0?' end':''),'<div class="tm">'+rng(TEST.a,TEST.b)+'<small>4일간</small></div><div class="ss">'+TEST.name+'<small>'+TEST.place+'</small></div>'+(dday(TEST.b)<0?'<span class="st end">종료</span>':'<span class="st pre">'+ddTxt(dday(TEST.a))+'</span>')));
+  p.append(l0);
+ }
+ const rows=CAL.filter(r=>schMode==='all'||(schMode==='spr'?r[5].includes('s'):r[5].includes('n')));
+ let mon=-1,l=null;
+ rows.forEach(r=>{const m=dt(r[3]).getMonth();
+  if(m!==mon){mon=m;p.append(el('div','sec',(m+1)+'월'));l=el('div','list');p.append(l)}
+  const done=dday(r[4])<0,isN=nx&&nx.r===r[0];
+  l.append(el('div','row'+(done?' end':'')+(isN?' race':''),'<div class="tm">R'+r[0]+'<small>'+rng(r[3],r[4])+'</small></div><div class="ss">'+r[1]+' GP '+badges(r[5])+'<small>'+r[2]+'</small></div>'+(done?'<span class="st end">종료</span>':isN?'<span class="st live">'+ddTxt(nx.d)+'</span>':'<span class="st pre">결승 '+mdw(r[4])+'</span>')))});
+ p.append(el('p','note','* 바레인·사우디아라비아는 중동 정세에 따라 바뀔 수 있다는 단서가 붙어 있어요. 기준: F1 공식 2027 캘린더'));
+ fr.append(p);return fr;
+}
+
+/* ---------- 탭 3: 진행방식 ---------- */
+function viewFmt(){
+ const p=el('div','pin');
+ p.append(el('p','lead','24라운드 동안 결승·스프린트에서 얻은 점수를 모두 더해 <b>드라이버 챔피언</b>과 <b>컨스트럭터(팀) 챔피언</b>을 가려요.'));
+ p.append(el('div','sec','결승 점수 (1~10위)'));
+ const g=el('div','ptg');
+ [25,18,15,12,10,8,6,4,2,1].forEach((v,i)=>g.append(el('div','pc'+(i<3?' pod':''),'<small>'+(i+1)+'위</small><b>'+v+'</b>')));
+ p.append(g);
+ p.append(el('div','sec','스프린트 점수 (1~8위)'));
+ const g2=el('div','ptg s8');
+ [8,7,6,5,4,3,2,1].forEach((v,i)=>g2.append(el('div','pc','<small>'+(i+1)+'위</small><b>'+v+'</b>')));
+ p.append(g2);
+ p.append(el('p','note','한 주말 최대 득점은 일반 주말 25점, 스프린트 주말 33점이에요. 패스티스트 랩 보너스 점수는 없어요.'));
+ p.append(el('div','sec','주말 진행 순서'));
+ const c=el('div','cards');
+ const a=el('article','mc');a.append(el('div','hd','<span class="meta">일반 주말 · 14개 라운드</span><span class="tt">연습 3번 → 예선 → 결승</span>'));
+ a.append(el('div','bd','<div class="flow"><span>금</span>연습 1 · 연습 2</div><div class="flow"><span>토</span>연습 3 · 예선(Q1→Q2→Q3)</div><div class="flow"><span>일</span>결승</div>'));
+ const b=el('article','mc red');b.append(el('div','hd','<span class="meta">스프린트 주말 · 10개 라운드</span><span class="tt">연습 1번 → 스프린트 → 예선 → 결승</span>'));
+ b.append(el('div','bd','<div class="flow"><span>금</span>연습 1 · 스프린트 예선</div><div class="flow"><span>토</span>스프린트(약 100km) · 예선</div><div class="flow"><span>일</span>결승</div>'));
+ c.append(a,b);p.append(c);
+ p.append(el('div','sec','스프린트가 열리는 10개 라운드'));
+ const ch=el('div','sprl');
+ SPR.forEach(r=>ch.append(el('span','sp1','<b>R'+r[0]+'</b>'+r[1])));
+ p.append(ch);
+ p.append(el('div','sec','알아두면 좋은 규칙'));
+ const f=el('div','facts');
+ [['컨스트럭터 점수','팀 소속 드라이버 2명이 얻은 점수를 합산해요. 2026 시즌 기준 11개 팀, 22대가 출전해요.'],
+  ['예선 방식','Q1·Q2에서 하위 차량이 차례로 탈락하고, Q3에 남은 10대가 폴포지션을 다퉈요.'],
+  ['동점일 때','점수가 같으면 우승 횟수가 많은 쪽이 앞서고, 같으면 2위 횟수, 3위 횟수 순으로 비교해요.']]
+  .forEach(([x,y],i)=>f.append(el('div','fact','<b><i>'+(i+1)+'</i>'+x+'</b>'+y)));
+ p.append(f);
+ p.append(el('p','note','2026 시즌 규정 기준이에요. 2027 시즌 규정 변경이 발표되면 반영할게요.'));
+ return p;
+}
+
+/* ---------- 탭 4: 2026 최종 순위 ---------- */
+let tblMode='drv';
+function viewTbl(){
+ const fr=document.createDocumentFragment();
+ const sb=el('div','subbar');const r=el('div','chips');
+ [['drv','드라이버'],['team','컨스트럭터']].forEach(([k,l])=>{const b=el('button','chip',l);b.type='button';b.setAttribute('aria-pressed',tblMode===k);b.onclick=()=>{tblMode=k;show('tbl')};r.append(b)});
+ sb.append(r);fr.append(sb);
+ const p=el('div','pin');const w=el('div','tblw');const tb=el('table');const body=el('tbody');
+ const top=tblMode==='drv'?DRV[0][2]:TEAMS[0][1];
+ const gap=v=>v===top?'<span class="bd2 f">챔피언</span>':'-'+(top-v);
+ if(tblMode==='drv'){
+  tb.innerHTML='<thead><tr><th>#</th><th class="tl">드라이버</th><th>점수</th><th>1위와 차이</th></tr></thead>';
+  DRV.forEach(([n,t,v],i)=>{const tr=el('tr',i<3?'fight':'');
+   tr.innerHTML='<td class="n">'+(i+1)+'</td><td class="tl"><span class="sw" style="background:'+tcol(t)+'"></span><b>'+n+'</b><span class="tn">'+TM[t][0]+'</span></td><td class="pts">'+v+'</td><td>'+gap(v)+'</td>';body.append(tr)});
+ }else{
+  tb.innerHTML='<thead><tr><th>#</th><th class="tl">팀</th><th>점수</th><th>1위와 차이</th></tr></thead>';
+  TEAMS.forEach(([t,v],i)=>{const tr=el('tr',i<3?'fight':'');
+   tr.innerHTML='<td class="n">'+(i+1)+'</td><td class="tl"><span class="sw" style="background:'+tcol(t)+'"></span><b>'+TM[t][0]+'</b></td><td class="pts">'+v+'</td><td>'+gap(v)+'</td>';body.append(tr)});
+ }
+ tb.append(body);w.append(tb);p.append(w);
+ p.append(el('p','note',tblMode==='drv'?'안토넬리가 20세에 첫 챔피언. 노리스(284)와 해밀턴(283)은 1점 차였어요.':'레드불이 노리스의 5초 페널티로 맥라렌을 1점 차로 제치고 3위를 차지했어요.'));
+ p.append(el('p','note','2026 시즌 최종 · F1 공식 결과 기준'));
+ fr.append(p);return fr;
+}
+
+/* ---------- 운영용(?ops): 게시글 본문 ---------- */
+function noticeText(){
+ return ['[F1 갤러리] 2027 시즌 일정·진행방식 & 2026 최종 순위','',
+ '■ 2027 시즌: 24라운드 · 스프린트 10회 · 프리시즌 테스트 2/24~27(바레인) · 개막 3/14 바레인 · 최종전 12/12 아부다비',
+ '■ 복귀: 포르투갈(포르티망, R9) · 튀르키예(이스탄불, R17) / 빠짐: 네덜란드 · 바르셀로나',
+ '■ 스프린트: 바레인 · 호주 · 일본 · 캐나다 · 모나코 · 영국 · 이탈리아 · 브라질 · 카타르 · 아부다비','',
+ '■ 2026 최종: 드라이버 챔피언 안토넬리 442 · 2위 베르스타펜 341 · 3위 러셀 294',
+ '  컨스트럭터 챔피언 메르세데스 736 · 2위 페라리 545 · 3위 레드불 485','',
+ '※ 날짜는 현지 기준이에요. 한국시간 세션 시간표가 발표되면 이 게시물에 반영할게요.'].join('\n');
+}
+function opsBox(){
+ const b=el('div','ops','<b>운영용 · 게시글 본문 텍스트</b>');
+ const t=el('textarea');t.value=noticeText();
+ const msg=el('span','msg');const bt=el('div','bt');const c=el('button',null,'복사');c.type='button';
+ c.onclick=async()=>{try{await navigator.clipboard.writeText(t.value);msg.textContent='복사했어요'}catch(e){t.select();msg.textContent='Ctrl+C로 복사해 주세요'}};
+ bt.append(msg,c);b.append(t,bt);return b;
+}
+
+/* ---------- 탭 전환 ---------- */
+let view='hot';
+const VIEWS={hot:viewHot,sch:viewSch,fmt:viewFmt,tbl:viewTbl};
+function show(v){
+ const same=v===view;const keep=same?panel.scrollTop:0;view=v;
+ document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));
+ panel.innerHTML='';panel.append(VIEWS[v]());
+ if(v==='hot'&&/[?&]ops\b/.test(location.search))panel.append(opsBox());
+ panel.scrollTop=same?keep:0;
+}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(t.dataset.v));
+if(window.__DC_OK){renderTop();show('hot')}
+</script>
+</body>
+</html>
