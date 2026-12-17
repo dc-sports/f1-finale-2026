@@ -282,6 +282,7 @@ tr.out td{color:#a3a8bb}
  .q .qh small{order:3;flex-basis:100%}
 }
 @media (max-width:360px){.rng{display:none}}
+.cta.c26{text-decoration:none;background:linear-gradient(110deg,#3a2a00,#8a5a00)}
 .bd2.spr{background:#fdeeec;color:var(--red);margin-left:4px}
 .bd2.new{background:var(--livebg);color:var(--live);margin-left:4px}
 .row .ss .bd2{vertical-align:1px}
@@ -415,6 +416,11 @@ function nextEv(){
 const ddTxt=d=>d>0?'D-'+d:d===0?'D-DAY':'진행 중';
 const badges=f=>(f.includes('s')?'<span class="bd2 spr">스프린트</span>':'')+(f.includes('n')?'<span class="bd2 new">복귀</span>':'')+(f.includes('m')?'<span class="bd2 o">*</span>':'');
 
+/* 같은 갤러리의 2026 시즌 정리글 (갤러리 내부 링크) */
+const POST26='https://gall.dcinside.com/list.php?id=formula1&no=1716254';
+function post26(){const a=el('a','cta c26');a.href=POST26;a.target='_blank';a.rel='noopener';
+ a.innerHTML='<img alt="" src="'+MANDU+'"><span><b>2026 시즌 <em>정리글</em></b><small>최종 결과 & 갤러 122명 예측 적중 결과</small></span><span class="go">정리글 보기</span>';return a}
+
 /* ---------- 상단 ---------- */
 function renderTop(){
  $('#rng').textContent='24라운드 · 스프린트 10회';
@@ -449,6 +455,7 @@ function viewHot(){
   .forEach(([a,b,c])=>lk2.append(el('div','lk','<small>'+a+'</small><b>'+b+'</b><span>'+c+'</span>')));
  p.append(lk2);
  p.append(el('p','note','전체 순위는 [2026 순위] 탭에서 볼 수 있어요.'));
+ p.append(post26());
  return p;
 }
 
@@ -535,6 +542,7 @@ function viewTbl(){
  tb.append(body);w.append(tb);p.append(w);
  p.append(el('p','note',tblMode==='drv'?'안토넬리가 20세에 첫 챔피언. 노리스(284)와 해밀턴(283)은 1점 차였어요.':'레드불이 노리스의 5초 페널티로 맥라렌을 1점 차로 제치고 3위를 차지했어요.'));
  p.append(el('p','note','2026 시즌 최종 · F1 공식 결과 기준'));
+ p.append(post26());
  fr.append(p);return fr;
 }
 
